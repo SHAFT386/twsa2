@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact Us - TWSA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .contact-header-page {
+      text-align: center;
+      padding: 60px 7% 40px;
+    }
+    .contact-header-page h1 {
+      font-size: clamp(36px, 5vw, 56px);
+      color: var(--blue);
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+    .contact-header-page p {
+      font-size: 16px;
+      color: #555;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+      padding: 40px 7%;
+    }
+    
+    .info-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .info-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 24px;
+      border: 1.5px solid #eee;
+      border-radius: 12px;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+    }
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      border-color: var(--soft);
+    }
+    .info-icon {
+      width: 50px;
+      height: 50px;
+      background: rgba(10, 15, 214, 0.08);
+      color: var(--blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .info-details h4 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .info-details p {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+    .info-details a {
+      color: var(--blue);
+      font-weight: 600;
+    }
+    .info-details a:hover {
+      color: var(--orange);
+    }
+    
+    .form-wrapper {
+      background: #fafafa;
+      padding: 40px;
+      border-radius: 12px;
+      border: 1.5px solid #eee;
+    }
+    .form-wrapper h2 {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--blue);
+      margin-bottom: 24px;
+    }
+    
+    .map-full {
+      width: 100%;
+      height: 400px;
+      border-radius: 24px;
+      overflow: hidden;
+      margin: 30px auto;
+      max-width: 1600px;
+      width: 96%;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    }
+    .map-full iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    
+    @media(max-width: 900px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-wrapper {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="logo" href="index.html" aria-label="Logo">
+      <img src="logo.png" alt="TWSA Logo">
+    </a>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="menu">
+      <a href="index.html">HOME</a>
+      <a href="about.html">ABOUT US</a>
+      <span class="sep"></span>
+      <div class="dropdown" id="dropdown">
+        <a href="#" class="dd">TRAINING<br>PROGRAMMES <svg width="16" height="10" viewBox="0 0 16 10"><path d="M2 2l6 6 6-6" fill="none" stroke="#000" stroke-width="3"/></svg></a>
+        <div class="dropdown-menu">
+          <a href="#">Corporate Training</a>
+          <a href="#">Safety & Compliance</a>
+          <a href="#">Technical Skills</a>
+          <a href="#">Driver Development</a>
+        </div>
+      </div>
+      <span class="sep"></span>
+      <a href="driving-school.html">DRIVING<br>SCHOOL</a>
+      <span class="sep"></span>
+      <a class="home" href="contact.html">CONTACT US</a>
+      <span class="sep"></span>
+    </div>
+    <a class="btn-start" href="#">Get Started</a>
+  </nav>
+
+  <div class="contact-header-page">
+    <h1>Get In Touch</h1>
+    <p>We'd love to hear from you. Whether you have a question about our training programs, need support, or want to discuss a project, our team is ready to help.</p>
+  </div>
+
+  <section style="border:none; padding:0; background: transparent; box-shadow: none;">
+    <div class="contact-grid">
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+          <div class="info-details">
+            <h4>Call Us</h4>
+            <p>Our team is available Mon-Fri from 8am to 5pm.</p>
+            <a href="tel:+256707128978">+256 707 128 978</a>
+          </div>
+        </div>
+        
+        <div class="info-card">
+          <div class="info-icon"><i class="fas fa-envelope"></i></div>
+          <div class="info-details">
+            <h4>Email Us</h4>
+            <p>We'll respond to your inquiry within 24 hours.</p>
+            <a href="mailto:info@twsa.ug">info@twsa.ug</a>
+          </div>
+        </div>
+        
+        <div class="info-card">
+          <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="info-details">
+            <h4>Visit Us</h4>
+            <p>Kyanja ring road,<br>Opp Kyanja Mosque</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-wrapper">
+        <h2>Send Us a Message</h2>
+        <form class="form" id="contactForm" novalidate>
+          <input class="f" type="text" name="name" placeholder="Full Names" aria-label="Full Names" required>
+          <input class="f" type="email" name="email" placeholder="Email Address" aria-label="Email" required>
+          <input class="f" type="tel" name="phone" placeholder="Phone Number" aria-label="Phone">
+          <input class="f" type="text" name="subject" placeholder="Subject" aria-label="Subject">
+          <textarea class="f m" name="message" placeholder="How can we help you?" aria-label="Message" required></textarea>
+          <div class="sub">
+            <button type="submit">Send Message</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="map-full">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15959.012963607128!2d32.61346739357836!3d0.37205056996914465!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dba76388d1e7f%3A0xc62c7954e1251f5f!2sKyanja%2C%20Kampala!5e0!3m2!1sen!2sug!4v1698765432109!5m2!1sen!2sug" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+
+  <footer>
+    <div class="footer-logo">
+      <img src="logo.png" alt="TWSA Logo">
+    </div>
+    <div class="col">
+      <h4>Quick Links</h4>
+      <p>Home</p><p>About Us</p><p>Programs</p><p>Projects</p><p>Contact</p>
+    </div>
+    <div class="col">
+      <h4>Contact Us:</h4>
+      <div class="footer-contact-row">
+        <div class="footer-contact-details">
+          <p>Phone: +256 707 128 978</p>
+          <p>Email: info@twsa.ug</p>
+          <p>Web: www.twsa.ug</p>
+          <p>Address: Kyanja ring road, Opp Kyanja Mosque</p>
+        </div>
+        <div class="soc">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <p class="copy">ALL RIGHTS RESERVED | TWSA TRADING COMPANY LTD</p>
+  </footer>
+
+  <div class="fab-container">
+    <div class="fab-menu">
+      <a href="tel:+256707128978" class="fab-item phone" aria-label="Call Us"><i class="fas fa-phone-alt"></i></a>
+      <a href="https://wa.me/256707128978" target="_blank" class="fab-item whatsapp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://linkedin.com" target="_blank" class="fab-item linkedin" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://tiktok.com" target="_blank" class="fab-item tiktok" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+    </div>
+    <button class="fab-main" id="fabMain" aria-label="Open Contact Menu">
+      <i class="fas fa-share-alt"></i>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Driving School - TWSA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .d-intro { padding-top: 36px; padding-bottom: 20px; }
+    .d-intro h2 { text-align: center; color: var(--blue); font-size: 28px; font-weight: 600; margin-bottom: 18px; }
+    .d-intro p { font-size: 14px; line-height: 1.55; margin-bottom: 14px; }
+    
+    .tabs { display: flex; align-items: center; gap: 10px; }
+    .tabs .ar { background: none; border: 0; cursor: pointer; padding: 0 2px; }
+    #tabs { flex: 1; display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; }
+    #tabs button { flex: 1 0 170px; background: #f4f4f4; border: 0; border-radius: 6px; padding: 16px 8px; font: 600 15px 'Montserrat', Arial, sans-serif; cursor: pointer; color: #111; transition: background .2s, color .2s; }
+    #tabs button.on, #tabs button:hover { background: var(--orange); color: #fff; }
+    
+    .panel { background: #f4f4f4; border-radius: 8px; display: flex; gap: 6%; padding: 30px 34px; margin: 22px 0 50px; }
+    .panel .l { flex: 1; font-size: 11px; line-height: 1.5; }
+    .panel .r { flex: 1; background: #000; border-radius: 8px; min-height: 240px; overflow: hidden; }
+    .panel .r img { width: 100%; height: 100%; object-fit: cover; }
+    .panel h5 { font-size: 13px; font-weight: 700; margin: 10px 0 6px; }
+    .panel ul { list-style: none; border-left: 2px solid #333; padding-left: 8px; margin-bottom: 8px; }
+    .panel li { margin-bottom: 4px; }
+    
+    .fee { display: inline-flex; margin: 8px 0; }
+    .fee span { padding: 4px 10px; font-size: 12px; font-weight: 600; color: #fff; background: #000; }
+    .fee span+span { background: #00aaff; }
+    
+    .progs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; padding: 10px 0 60px; }
+    .pc { background: #f4f4f4; border-radius: 6px; overflow: hidden; padding-bottom: 16px; transition: transform .3s, box-shadow .3s; }
+    .pc:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+    .pc .im { background: #000; aspect-ratio: 1/.46; overflow: hidden; }
+    .pc .im img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .pc:hover .im img { transform: scale(1.08); }
+    .pc h4 { font-size: 15px; font-weight: 600; padding: 14px 16px 8px; }
+    .pc ul { list-style: none; border-left: 2px solid #333; margin: 0 16px; padding-left: 8px; font-size: 10px; line-height: 1.5; }
+    .pc button { margin: 12px 16px 0; border: 1.5px solid var(--orange); background: #fff; padding: 6px 18px; font: 600 11px 'Montserrat', Arial, sans-serif; cursor: pointer; border-radius: 22px; transition: background .2s, color .2s; }
+    .pc button:hover { background: var(--orange); color: #fff; }
+    
+    @media(max-width: 800px) {
+      .panel { flex-direction: column; padding: 22px; }
+      .progs { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="logo" href="index.html" aria-label="Logo">
+      <img src="logo.png" alt="TWSA Logo">
+    </a>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="menu">
+      <a href="index.html">HOME</a>
+      <a href="about.html">ABOUT US</a>
+      <span class="sep"></span>
+      <div class="dropdown" id="dropdown">
+        <a href="#" class="dd">TRAINING<br>PROGRAMMES <svg width="16" height="10" viewBox="0 0 16 10"><path d="M2 2l6 6 6-6" fill="none" stroke="#000" stroke-width="3"/></svg></a>
+        <div class="dropdown-menu">
+          <a href="#">Corporate Training</a>
+          <a href="#">Safety & Compliance</a>
+          <a href="#">Technical Skills</a>
+          <a href="#">Driver Development</a>
+        </div>
+      </div>
+      <span class="sep"></span>
+      <a class="home" href="driving-school.html">DRIVING<br>SCHOOL</a>
+      <span class="sep"></span>
+      <a href="contact.html">CONTACT US</a>
+      <span class="sep"></span>
+    </div>
+    <a class="btn-start" href="#">Get Started</a>
+  </nav>
+
+  <div class="hero-card">
+    <section class="hero">
+      <div class="slides" id="slides">
+        <div class="slide">
+          <h1>Learn to Drive.<br>Build Confidence.<br>Drive Safely.</h1>
+          <p>We provide beginner driving lessons designed to build confidence, develop essential driving skills and prepare new drivers for safe and responsible road use.</p>
+          <a class="pill" href="#prices">Explore Our Prices</a>
+        </div>
+        <div class="slide">
+          <h1>Learn to Drive.<br>Build Confidence.<br>Drive Safely.</h1>
+          <p>We provide beginner driving lessons designed to build confidence, develop essential driving skills and prepare new drivers for safe and responsible road use.</p>
+          <a class="pill" href="#prices">Explore Our Prices</a>
+        </div>
+        <div class="slide">
+          <h1>Learn to Drive.<br>Build Confidence.<br>Drive Safely.</h1>
+          <p>We provide beginner driving lessons designed to build confidence, develop essential driving skills and prepare new drivers for safe and responsible road use.</p>
+          <a class="pill" href="#prices">Explore Our Prices</a>
+        </div>
+      </div>
+      <div class="dots" id="dots"><i></i><i class="on"></i><i></i></div>
+    </section>
+  </div>
+
+  <section class="d-intro">
+    <h2>Driving School &amp; Road Safety</h2>
+    <p>We provides professional driving instruction and road safety training designed to develop competent, confident and responsible drivers. Through practical lessons, structured training and professional guidance, we equip learners with the knowledge, skills and confidence needed to navigate different road conditions safely.</p>
+    <p>Our programmes cater to beginner drivers, experienced motorists, corporate drivers and individuals seeking to improve their driving skills.</p>
+    
+    <div class="tabs">
+      <button class="ar" id="tl" aria-label="Previous"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#ff5a00" stroke-width="2"><path d="M12 4L4 13l8 9M20 4l-8 9 8 9"/></svg></button>
+      <div id="tabs">
+        <button>Motorcycle<br>Riding Training</button>
+        <button>Defensive Driving</button>
+        <button class="on">Beginner<br>Driving Lessons</button>
+        <button>Refresher Driving</button>
+        <button>Corporate<br>Driver Training</button>
+      </div>
+      <button class="ar" id="tr" aria-label="Next"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#ff5a00" stroke-width="2"><path d="M6 4l8 9-8 9M14 4l8 9-8 9"/></svg></button>
+    </div>
+    
+    <div class="panel">
+      <div class="l">
+        <h5>Course Overview</h5>
+        <p>A structured driving programme designed for beginners with little or no driving experience. Learners develop essential driving skills through guided practical lessons and theoretical instruction.</p>
+        <h5>Course Schedule</h5>
+        <ul>
+          <li><b>Duration:</b> 3 weeks.</li>
+          <li><b>Training days:</b> 5 days per week.</li>
+          <li><b>Total:</b> 15 sessions</li>
+        </ul>
+        <div class="fee"><span>Training Fee:</span><span>UGX 362,500</span></div>
+        <h5>What you will learn</h5>
+        <ul>
+          <li>Understanding of vehicle controls and operation.</li>
+          <li>Knowledge of traffic rules and road signs.</li>
+          <li>Starting, stopping and steering techniques.</li>
+          <li>Parking and reversing skills.</li>
+          <li>Practical road driving experience.</li>
+          <li>Confidence and preparation for independent driving.</li>
+        </ul>
+        <a class="pill" href="#contact" style="margin-top:10px;padding:5px 16px;font-size:11px">Get Started</a>
+      </div>
+      <div class="r">
+        <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=800&auto=format&fit=crop" alt="Driving Lesson">
+      </div>
+    </div>
+
+    <div class="progs" id="prices">
+      <div class="pc">
+        <div class="im"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=600&auto=format&fit=crop" alt="Beginner"></div>
+        <h4>Beginner<br>Driving Lessons</h4>
+        <ul>
+          <li>Basic vehicle controls</li>
+          <li>Traffic rules and regulations</li>
+          <li>Road signs and markings</li>
+          <li>Starting, stopping and steering</li>
+          <li>Parking and reversing techniques</li>
+          <li>Practical road driving</li>
+        </ul>
+        <button>Enrol</button>
+      </div>
+      <div class="pc">
+        <div class="im"><img src="https://images.unsplash.com/photo-1590362891991-f776e747a588?q=80&w=600&auto=format&fit=crop" alt="Defensive"></div>
+        <h4>Defensive<br>Driving Training</h4>
+        <ul>
+          <li>Defensive driving principles</li>
+          <li>Road safety regulations</li>
+          <li>Hazard identification</li>
+          <li>Accident prevention techniques</li>
+          <li>Vehicle inspection and maintenance</li>
+          <li>Emergency driving response</li>
+        </ul>
+        <button>Enrol</button>
+      </div>
+      <div class="pc">
+        <div class="im"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=600&auto=format&fit=crop" alt="Refresher"></div>
+        <h4>Refresher<br>Driving Lessons</h4>
+        <ul>
+          <li>Rebuild driving confidence</li>
+          <li>Update knowledge of road rules</li>
+          <li>Improve parking and maneuvering</li>
+          <li>Highway driving practice</li>
+          <li>Defensive driving techniques</li>
+          <li>Customized focus areas</li>
+        </ul>
+        <button>Enrol</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="quote">
+    <div class="qm">&rdquo;</div>
+    <p>To empower people, strengthen organisations &amp; contribute to safer, more productive workplaces.</p>
+  </div>
+  <div class="tagline">Building Skills. Advancing Safety. Delivering Excellence.</div>
+
+  <section id="contact">
+    <div class="contact-header">
+      <div class="image-container">
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=800&auto=format&fit=crop" alt="Contact Us">
+      </div>
+      <div class="blue-divider"></div>
+      <div class="contact-title">CONTACT US</div>
+    </div>
+    <form class="form" id="contactForm" novalidate>
+      <input class="f" type="text" name="name" placeholder="Full Names" aria-label="Full Names">
+      <input class="f" type="tel" name="phone" placeholder="Phone Number" aria-label="Phone Number">
+      <input class="f" type="email" name="email" placeholder="Email" aria-label="Email">
+      <textarea class="f m" name="message" placeholder="Message" aria-label="Message"></textarea>
+      <div class="sub"><button type="submit">SUBMIT</button></div>
+    </form>
+  </section>
+
+  <footer>
+    <div class="footer-logo">
+      <img src="logo.png" alt="TWSA Logo">
+    </div>
+    <div class="col">
+      <h4>Quick Links</h4>
+      <p>Home</p><p>About Us</p><p>Programs</p><p>Projects</p><p>Contact</p>
+    </div>
+    <div class="col">
+      <h4>Contact Us:</h4>
+      <div class="footer-contact-row">
+        <div class="footer-contact-details">
+          <p>Phone: +256 707 128 978</p>
+          <p>Email: info@twsa.ug</p>
+          <p>Web: www.twsa.ug</p>
+          <p>Address: Kyanja ring road, Opp Kyanja Mosque</p>
+        </div>
+        <div class="soc">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <p class="copy">ALL RIGHTS RESERVED | TWSA TRADING COMPANY LTD</p>
+  </footer>
+
+  <div class="fab-container">
+    <div class="fab-menu">
+      <a href="tel:+256707128978" class="fab-item phone" aria-label="Call Us"><i class="fas fa-phone-alt"></i></a>
+      <a href="https://wa.me/256707128978" target="_blank" class="fab-item whatsapp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://linkedin.com" target="_blank" class="fab-item linkedin" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://tiktok.com" target="_blank" class="fab-item tiktok" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+    </div>
+    <button class="fab-main" id="fabMain" aria-label="Open Contact Menu">
+      <i class="fas fa-share-alt"></i>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

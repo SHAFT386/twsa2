@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About Us - TWSA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .qs { width: 72px; height: 48px; fill: var(--cy); display: block; }
+    .hd { text-align: center; color: var(--blue); line-height: 1.15; }
+    .hd span { display: block; font-weight: 300; font-size: 30px; text-transform: uppercase; }
+    .hd b { display: block; font-weight: 700; font-size: 30px; text-transform: uppercase; }
+    .hd.l { text-align: left; }
+    .ttlband { padding: 80px 7% 6px; border-bottom: 1px solid #000; }
+    .ttlband h1 { color: var(--blue); font-size: clamp(36px, 5vw, 52px); font-weight: 800; line-height: 1.2; }
+    
+    .a-hero { display: flex; gap: 6%; padding: 48px 0 90px; align-items: flex-start; }
+    .a-hero .tx { flex: 1; font-size: 17px; line-height: 1.45; hyphens: auto; }
+    .a-hero .tx p { margin-bottom: 24px; }
+    .side { flex: 0 0 42%; }
+    .gray { background: #f4f4f4; }
+    .side .gray { padding: 36px 42px 32px; }
+    .side .gray p, .team .gray p { color: var(--cy); font-size: 22px; font-weight: 500; line-height: 1.3; margin-top: 18px; }
+    .side .blk { background: #000; height: 212px; overflow: hidden; }
+    .side .blk img { width: 100%; height: 100%; object-fit: cover; }
+    
+    .pad { padding-top: 48px; padding-bottom: 54px; }
+    .mv { display: grid; grid-template-columns: 1fr 1fr; gap: 38px; margin-top: 34px; }
+    .mv .gray { border-radius: 8px; padding: 26px 36px 34px; text-align: center; font-size: 17px; font-weight: 300; line-height: 1.3; hyphens: auto; }
+    .mv h3 { font-size: 28px; font-weight: 300; color: var(--cy); margin-bottom: 16px; }
+    .mv h3 b { font-weight: 700; }
+    
+    .cap2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; }
+    .cap2 .gray { border-radius: 12px; padding: 16px 20px 18px; text-align: center; font-size: 11px; line-height: 1.35; hyphens: auto; min-height: 196px; }
+    .ic { width: 44px; height: 44px; background: #000; margin: 0 auto 14px; }
+    .cap2 h4 { color: var(--cy); font-size: 16px; font-weight: 600; line-height: 1.3; margin-bottom: 10px; }
+    .cap2 .first { display: flex; flex-direction: column; justify-content: space-between; text-align: left; padding: 60px 20px 20px; }
+    .first h4 { font-size: 17px; margin: 0; }
+    .first .ar { align-self: flex-end; }
+    
+    .appr { display: flex; gap: 30px; padding-top: 40px; padding-bottom: 50px; }
+    .appr .l { flex: 0 0 295px; }
+    .appr .l .gray { padding: 30px 35px 20px; font-size: 26px; font-weight: 300; color: var(--cy); line-height: 1.25; }
+    .appr .l .gray b { font-weight: 600; display: block; }
+    .appr .l .blk { background: #000; height: 264px; overflow: hidden; }
+    .appr .l .blk img { width: 100%; height: 100%; object-fit: cover; }
+    .appr .r { flex: 1; font-size: 12px; line-height: 1.35; }
+    .appr .r p { margin: 16px 0 0; }
+    .dp { color: var(--cy); font-size: 26px; font-weight: 300; margin: 22px 0 12px; }
+    .dp b { font-weight: 700; }
+    
+    .r ul { list-style: none; }
+    .r li { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; font-size: 15px; font-weight: 500; }
+    .r li .ar { width: 30px; height: 20px; flex: none; }
+    
+    .team { display: flex; gap: 6%; padding-top: 30px; align-items: flex-start; }
+    .team .tx { flex: 1; font-size: 15px; line-height: 1.3; }
+    .team .tx p { margin-bottom: 24px; }
+    .team .tx .hd { margin-bottom: 12px; }
+    .team .gray { flex: 0 0 36%; padding: 32px 62px 40px; }
+    .hd.in { font-size: 30px; font-weight: 300; }
+    .hd.in b { display: inline; font-weight: 700; font-size: inherit; }
+    
+    /* Updated Team Grid with Hover Overlay */
+    .tgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 48px 0 50px; }
+    .tgrid .team-card { 
+      border: 1px solid #c0392b; 
+      aspect-ratio: 1; 
+      overflow: hidden; 
+      position: relative; 
+      border-radius: 6px;
+    }
+    .tgrid .team-card img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+      transition: transform 0.5s ease;
+    }
+    .tgrid .team-card:hover img { 
+      transform: scale(1.08); 
+    }
+    .team-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 38, 46, 0.8); /* Dark overlay with slight transparency */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+    }
+    .tgrid .team-card:hover .team-overlay {
+      opacity: 1;
+    }
+    .team-overlay h4 {
+      color: var(--orange);
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .team-overlay p {
+      font-size: 12px;
+      color: #ddd;
+      font-weight: 400;
+    }
+    
+    .reg { display: flex; gap: 6%; align-items: flex-start; padding: 30px 0 30px; }
+    .reg .tx { flex: 1; font-size: 14px; line-height: 1.3; }
+    .reg .tx p { margin-bottom: 22px; }
+    .reg .blk { flex: 0 0 31%; background: #000; aspect-ratio: 1/.38; overflow: hidden; }
+    .reg .blk img { width: 100%; height: 100%; object-fit: cover; }
+    .sub2 { text-align: center; font-size: 22px; font-weight: 500; margin: 26px 0 40px; }
+    
+    .quote { background: #1c262e; padding: 56px 80px 44px; }
+    .quote .qs { width: 46px; height: 31px; fill: #0a9be0; margin-bottom: 34px; }
+    .quote p { color: #0a9be0; font-style: italic; font-weight: 500; font-size: 19px; line-height: 1.3; max-width: 560px; }
+    .tagline { background: #fff; color: #ff5a00; text-align: center; font-size: 20px; font-weight: 400; font-style: normal; padding: 34px 20px 40px; }
+    
+    @media(max-width: 800px) {
+      .a-hero, .appr, .team, .reg { flex-direction: column; }
+      .side, .appr .l, .team .gray, .reg .blk { flex: none; width: 100%; }
+      .mv, .cap2 { grid-template-columns: 1fr; }
+      .tgrid { grid-template-columns: repeat(2, 1fr); }
+      .quote { padding: 40px 28px 32px; }
+      .quote p { font-size: 17px; }
+      .tagline { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- SVG Quote Symbol -->
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="qm" viewBox="0 0 66 44">
+      <path id="qc" d="M0 14A14 14 0 1 1 28 14C28 28 20 38 8 42L5 37C11 34 14 30 14.5 27A14 14 0 0 1 0 14Z"/>
+      <use href="#qc" x="38"/>
+    </symbol>
+  </svg>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a class="logo" href="index.html" aria-label="Logo">
+      <img src="logo.png" alt="TWSA Logo">
+    </a>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="menu">
+      <a href="index.html">HOME</a>
+      <a class="home" href="about.html">ABOUT US</a>
+      <span class="sep"></span>
+      <div class="dropdown" id="dropdown">
+        <a href="#" class="dd">TRAINING<br>PROGRAMMES <svg width="16" height="10" viewBox="0 0 16 10"><path d="M2 2l6 6 6-6" fill="none" stroke="#000" stroke-width="3"/></svg></a>
+        <div class="dropdown-menu">
+          <a href="#">Corporate Training</a>
+          <a href="#">Safety & Compliance</a>
+          <a href="#">Technical Skills</a>
+          <a href="#">Driver Development</a>
+        </div>
+      </div>
+      <span class="sep"></span>
+      <a href="driving-school.html">DRIVING<br>SCHOOL</a>
+      <span class="sep"></span>
+      <a href="contact.html">CONTACT US</a>
+      <span class="sep"></span>
+    </div>
+    <a class="btn-start" href="#">Get Started</a>
+  </nav>
+
+  <!-- TITLE BAND -->
+  <div class="ttlband">
+    <h1>ABOUT US</h1>
+  </div>
+
+  <!-- ABOUT HERO -->
+  <section>
+    <div class="a-hero">
+      <div class="tx">
+        <p><b>TWSA Training &amp; Services</b> is a Ugandan-based professional training and services company committed to developing competent workforces, promoting safer working environments and delivering practical solutions that support organisational growth.</p>
+        <p>We bring together professional training, technical expertise and workforce development to help individuals and organisations meet evolving industry demands.</p>
+        <p>Our commitment is to deliver solutions that create lasting value through knowledge, practical skills, professionalism and continuous improvement.</p>
+      </div>
+      <div class="side">
+        <div class="gray">
+          <svg class="qs"><use href="#qm"/></svg>
+          <p>Developing People.<br>Strengthening Industries.</p>
+        </div>
+        <div class="blk">
+          <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?q=80&w=800&auto=format&fit=crop" alt="About Us">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION & VISION -->
+  <section class="pad">
+    <h2 class="hd"><span>Our</span><b>Mission &amp; Vision.</b></h2>
+    <div class="mv">
+      <div class="gray">
+        <h3>Our <b>Mission</b></h3>To empower individuals and industries through professional training, certification and workforce solutions that promote safety, competence, productivity and sustainable development.
+      </div>
+      <div class="gray">
+        <h3>Our <b>Vision</b></h3>To be a trusted partner in workforce transformation and technical skills development across East Africa, driving excellence through quality training and strategic services.
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE CAPABILITIES -->
+  <section class="pad">
+    <h2 class="hd"><span>Our</span><b>Core Capabilities</b></h2>
+    <div class="cap2">
+      <div class="gray first">
+        <h4>Our expertise is structured around five key areas:</h4>
+        <svg class="ar" width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="#0a9be0" stroke-width="4"><path d="M0 10h25M17 2l9 8-9 8"/></svg>
+      </div>
+      <div class="gray">
+        <div class="ic"></div>
+        <h4>Safety &amp; Emergency<br>Response</h4>Promoting workplace safety through occupational health and safety training, hazard awareness, risk management and emergency preparedness.
+      </div>
+      <div class="gray">
+        <div class="ic"></div>
+        <h4>Rescue &amp; Emergency<br>Operations</h4>Equipping individuals and workplace teams with practical knowledge and skills to respond effectively to emergencies and rescue situations.
+      </div>
+      <div class="gray">
+        <div class="ic"></div>
+        <h4>Technical &amp; Industrial<br>Training</h4>Delivering specialised technical programmes and practical skills development that support industrial operations and workforce competence.
+      </div>
+      <div class="gray">
+        <div class="ic"></div>
+        <h4>Driving School &amp; Road<br>Safety</h4>Developing skilled, responsible and safety-conscious drivers through professional driving instruction and road safety programmes.
+      </div>
+      <div class="gray">
+        <div class="ic"></div>
+        <h4>Corporate Training</h4>Supporting organisations with tailored training solutions that address operational requirements, employee development and workplace performance.
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="appr">
+    <div class="l">
+      <div class="gray">
+        <svg class="qs"><use href="#qm"/></svg>
+        <div style="margin-top:14px">From <b>Understanding Needs</b> to <b>Delivering Results.</b></div>
+      </div>
+      <div class="blk">
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=800&auto=format&fit=crop" alt="Approach">
+      </div>
+    </div>
+    <div class="r">
+      <h2 class="hd l"><span>Our</span><b>Approach to Service Delivery</b></h2>
+      <p>We believe effective service delivery begins with understanding our clients' needs and developing solutions that address their specific requirements.</p>
+      <p>Our approach is built around quality, practical application, accountability and continuous improvement.</p>
+      <div class="dp">Our <b>Delivery Process</b></div>
+      <ul>
+        <li><svg class="ar" width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="#0a9be0" stroke-width="4"><path d="M0 10h25M17 2l9 8-9 8"/></svg>Needs Assessment</li>
+        <li><svg class="ar" width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="#0a9be0" stroke-width="4"><path d="M0 10h25M17 2l9 8-9 8"/></svg>Planning &amp; Preparation</li>
+        <li><svg class="ar" width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="#0a9be0" stroke-width="4"><path d="M0 10h25M17 2l9 8-9 8"/></svg>Professional Delivery</li>
+        <li><svg class="ar" width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="#0a9be0" stroke-width="4"><path d="M0 10h25M17 2l9 8-9 8"/></svg>Practical Learning</li>
+        <li><svg class="ar" width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="#0a9be0" stroke-width="4"><path d="M0 10h25M17 2l9 8-9 8"/></svg>Assessment &amp; Evaluation</li>
+        <li><svg class="ar" width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="#0a9be0" stroke-width="4"><path d="M0 10h25M17 2l9 8-9 8"/></svg>Certification &amp; Follow-Up</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section>
+    <div class="team">
+      <div class="tx">
+        <h2 class="hd l in">OUR <b>TEAM</b></h2>
+        <p>Our team brings together qualified trainers, skilled professionals and experienced technical personnel. We combine industry knowledge, practical expertise and teamwork to deliver quality training and reliable services while upholding high standards of safety, professionalism and excellence.</p>
+        <p>Our trainers are experienced professionals committed to sharing practical knowledge, building skills and promoting workplace safety.</p>
+      </div>
+      <div class="gray">
+        <svg class="qs"><use href="#qm"/></svg>
+        <p>Skilled People.<br>Professional Service.<br>Reliable Solutions.</p>
+      </div>
+    </div>
+    
+    <!-- Updated Team Grid with Hover Text Overlay -->
+    <div class="tgrid">
+      <div class="team-card">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John Doe">
+        <div class="team-overlay">
+          <h4>John Doe</h4>
+          <p>Lead Trainer</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Jane Smith">
+        <div class="team-overlay">
+          <h4>Jane Smith</h4>
+          <p>Safety Instructor</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Michael Johnson">
+        <div class="team-overlay">
+          <h4>Michael Johnson</h4>
+          <p>Technical Specialist</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Sarah Williams">
+        <div class="team-overlay">
+          <h4>Sarah Williams</h4>
+          <p>Driving Instructor</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="https://randomuser.me/api/portraits/men/12.jpg" alt="David Brown">
+        <div class="team-overlay">
+          <h4>David Brown</h4>
+          <p>Operations Manager</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="https://randomuser.me/api/portraits/women/22.jpg" alt="Emily Davis">
+        <div class="team-overlay">
+          <h4>Emily Davis</h4>
+          <p>Corporate Trainer</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="James Wilson">
+        <div class="team-overlay">
+          <h4>James Wilson</h4>
+          <p>Logistics Coordinator</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="https://randomuser.me/api/portraits/women/55.jpg" alt="Lisa Taylor">
+        <div class="team-overlay">
+          <h4>Lisa Taylor</h4>
+          <p>Administrative Assistant</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTRATIONS -->
+  <section style="border-bottom:0; padding-top:40px;">
+    <h2 class="hd"><span>Registrations &amp;</span><b>Professional Affiliations</b></h2>
+    <div class="reg">
+      <div class="tx">
+        <p>TWSA maintains professional registrations, memberships and affiliations that support its commitment to quality, industry standards and professional development.</p>
+        <p>These recognitions reflect our focus on professional service delivery, continuous improvement and responsible business practices.</p>
+      </div>
+      <div class="blk">
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800&auto=format&fit=crop" alt="Affiliations">
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE 1 -->
+  <div class="strip">
+    <div class="arrow prev">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#ff5a00" stroke-width="2"><path d="M12 4L4 13l8 9M20 4l-8 9 8 9"/></svg>
+    </div>
+    <div class="marquee"><div class="track"></div></div>
+    <div class="arrow next">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#ff5a00" stroke-width="2"><path d="M6 4l8 9-8 9M14 4l8 9-8 9"/></svg>
+    </div>
+  </div>
+
+  <!-- CLIENTS & PARTNERS -->
+  <section style="border-top:1px solid #000; border-bottom:0; padding-top:44px;">
+    <h2 class="hd"><span>Our</span><b>Clients &amp; Partners</b></h2>
+    <p class="sub2">Building Partnerships. Delivering Results.</p>
+  </section>
+
+  <!-- MARQUEE 2 -->
+  <div class="strip">
+    <div class="arrow prev">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#ff5a00" stroke-width="2"><path d="M12 4L4 13l8 9M20 4l-8 9 8 9"/></svg>
+    </div>
+    <div class="marquee"><div class="track"></div></div>
+    <div class="arrow next">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#ff5a00" stroke-width="2"><path d="M6 4l8 9-8 9M14 4l8 9-8 9"/></svg>
+    </div>
+  </div>
+  <div style="border-bottom:1px solid #000; height:50px;"></div>
+
+  <!-- QUOTE & TAGLINE -->
+  <div class="quote">
+    <svg class="qs"><use href="#qm"/></svg>
+    <p>To empower people, strengthen organisations &amp; contribute to safer, more productive workplaces.</p>
+  </div>
+  <div class="tagline">Building Skills. Advancing Safety. Delivering Excellence.</div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-header">
+      <div class="image-container">
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=800&auto=format&fit=crop" alt="Contact Us">
+      </div>
+      <div class="blue-divider"></div>
+      <div class="contact-title">CONTACT US</div>
+    </div>
+    <form class="form" id="contactForm" novalidate>
+      <input class="f" type="text" name="name" placeholder="Full Names" aria-label="Full Names">
+      <input class="f" type="tel" name="phone" placeholder="Phone Number" aria-label="Phone Number">
+      <input class="f" type="email" name="email" placeholder="Email" aria-label="Email">
+      <textarea class="f m" name="message" placeholder="Message" aria-label="Message"></textarea>
+      <div class="sub"><button type="submit">SUBMIT</button></div>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <img src="logo.png" alt="TWSA Logo">
+    </div>
+    <div class="col">
+      <h4>Quick Links</h4>
+      <p>Home</p><p>About Us</p><p>Programs</p><p>Projects</p><p>Contact</p>
+    </div>
+    <div class="col">
+      <h4>Contact Us:</h4>
+      <div class="footer-contact-row">
+        <div class="footer-contact-details">
+          <p>Phone: +256 707 128 978</p>
+          <p>Email: info@twsa.ug</p>
+          <p>Web: www.twsa.ug</p>
+          <p>Address: Kyanja ring road, Opp Kyanja Mosque</p>
+        </div>
+        <div class="soc">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <p class="copy">ALL RIGHTS RESERVED | TWSA TRADING COMPANY LTD</p>
+  </footer>
+
+</div>
+
+<!-- FLOATING ACTION BUTTON (FAB) -->
+<div class="fab-container">
+  <div class="fab-menu">
+    <a href="tel:+256707128978" class="fab-item phone" aria-label="Call Us"><i class="fas fa-phone-alt"></i></a>
+    <a href="https://wa.me/256707128978" target="_blank" class="fab-item whatsapp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://linkedin.com" target="_blank" class="fab-item linkedin" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://tiktok.com" target="_blank" class="fab-item tiktok" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+  </div>
+  <button class="fab-main" id="fabMain" aria-label="Open Contact Menu">
+    <i class="fas fa-share-alt"></i>
+  </button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
