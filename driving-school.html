@@ -30,20 +30,120 @@
     .fee span { padding: 4px 10px; font-size: 12px; font-weight: 600; color: #fff; background: #000; }
     .fee span+span { background: #00aaff; }
     
+    /* Programs Grid */
     .progs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; padding: 10px 0 60px; }
-    .pc { background: #f4f4f4; border-radius: 6px; overflow: hidden; padding-bottom: 16px; transition: transform .3s, box-shadow .3s; }
-    .pc:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
-    .pc .im { background: #000; aspect-ratio: 1/.46; overflow: hidden; }
-    .pc .im img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-    .pc:hover .im img { transform: scale(1.08); }
-    .pc h4 { font-size: 15px; font-weight: 600; padding: 14px 16px 8px; }
-    .pc ul { list-style: none; border-left: 2px solid #333; margin: 0 16px; padding-left: 8px; font-size: 10px; line-height: 1.5; }
-    .pc button { margin: 12px 16px 0; border: 1.5px solid var(--orange); background: #fff; padding: 6px 18px; font: 600 11px 'Montserrat', Arial, sans-serif; cursor: pointer; border-radius: 22px; transition: background .2s, color .2s; }
-    .pc button:hover { background: var(--orange); color: #fff; }
+    .pc { 
+      background: #f4f4f4; 
+      border-radius: 8px; 
+      overflow: hidden; 
+      position: relative;
+      aspect-ratio: 1 / 1.1; /* Tall shape for the image */
+      cursor: pointer;
+      transition: transform .3s, box-shadow .3s; 
+    }
+    .pc:hover { 
+      transform: translateY(-5px); 
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15); 
+    }
+    
+    .pc .im { 
+      width: 100%; 
+      height: 100%; 
+      overflow: hidden; 
+    }
+    .pc .im img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+      transition: transform .5s; 
+    }
+    .pc:hover .im img { 
+      transform: scale(1.08); 
+    }
+
+    /* The Details Overlay - Bottom Half */
+    .pc .details {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 55%; /* Covers roughly half of the image */
+      background: #ffffff; /* Solid white background */
+      color: var(--ink);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      /* Hidden by default */
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(100%); /* Start off-screen */
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      border-top: 1px solid #eee;
+    }
+
+    /* Show details on hover */
+    .pc:hover .details {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0); /* Slide up */
+    }
+
+    .pc .details h4 { 
+      font-size: 16px; 
+      font-weight: 700; 
+      color: var(--blue); 
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .pc .details ul { 
+      list-style: none; 
+      border-left: 2px solid var(--blue); 
+      padding-left: 10px; 
+      font-size: 11px; 
+      line-height: 1.5; 
+      margin-bottom: 15px;
+      flex-grow: 1; /* Pushes button to bottom */
+      overflow-y: auto; /* Allows scrolling if list is too long */
+    }
+    .pc .details li {
+      margin-bottom: 4px;
+      color: #333;
+    }
+    .pc .details button { 
+      align-self: flex-start;
+      border: 1.5px solid var(--orange); 
+      background: transparent; 
+      color: var(--ink);
+      padding: 6px 16px; 
+      font: 600 11px 'Montserrat', Arial, sans-serif; 
+      cursor: pointer; 
+      border-radius: 22px; 
+      transition: background .2s, color .2s;
+      margin-top: auto;
+    }
+    .pc .details button:hover { 
+      background: var(--orange); 
+      color: #fff; 
+    }
     
     @media(max-width: 800px) {
       .panel { flex-direction: column; padding: 22px; }
       .progs { grid-template-columns: 1fr; }
+      
+      /* On mobile, revert to static layout so content is fully visible */
+      .pc { aspect-ratio: auto; }
+      .pc .im { height: 200px; }
+      .pc .details {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        background: #f4f4f4;
+        color: var(--ink);
+        border: none;
+        height: auto;
+      }
     }
   </style>
 </head>
@@ -146,42 +246,48 @@
     <div class="progs" id="prices">
       <div class="pc">
         <div class="im"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=600&auto=format&fit=crop" alt="Beginner"></div>
-        <h4>Beginner<br>Driving Lessons</h4>
-        <ul>
-          <li>Basic vehicle controls</li>
-          <li>Traffic rules and regulations</li>
-          <li>Road signs and markings</li>
-          <li>Starting, stopping and steering</li>
-          <li>Parking and reversing techniques</li>
-          <li>Practical road driving</li>
-        </ul>
-        <button>Enrol</button>
+        <div class="details">
+          <h4>Beginner Driving Lessons</h4>
+          <ul>
+            <li>Basic vehicle controls</li>
+            <li>Traffic rules and regulations</li>
+            <li>Road signs and markings</li>
+            <li>Starting, stopping and steering</li>
+            <li>Parking and reversing techniques</li>
+            <li>Practical road driving</li>
+          </ul>
+          <button>Enrol</button>
+        </div>
       </div>
       <div class="pc">
         <div class="im"><img src="https://images.unsplash.com/photo-1590362891991-f776e747a588?q=80&w=600&auto=format&fit=crop" alt="Defensive"></div>
-        <h4>Defensive<br>Driving Training</h4>
-        <ul>
-          <li>Defensive driving principles</li>
-          <li>Road safety regulations</li>
-          <li>Hazard identification</li>
-          <li>Accident prevention techniques</li>
-          <li>Vehicle inspection and maintenance</li>
-          <li>Emergency driving response</li>
-        </ul>
-        <button>Enrol</button>
+        <div class="details">
+          <h4>Defensive Driving Training</h4>
+          <ul>
+            <li>Defensive driving principles</li>
+            <li>Road safety regulations</li>
+            <li>Hazard identification</li>
+            <li>Accident prevention techniques</li>
+            <li>Vehicle inspection and maintenance</li>
+            <li>Emergency driving response</li>
+          </ul>
+          <button>Enrol</button>
+        </div>
       </div>
       <div class="pc">
         <div class="im"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=600&auto=format&fit=crop" alt="Refresher"></div>
-        <h4>Refresher<br>Driving Lessons</h4>
-        <ul>
-          <li>Rebuild driving confidence</li>
-          <li>Update knowledge of road rules</li>
-          <li>Improve parking and maneuvering</li>
-          <li>Highway driving practice</li>
-          <li>Defensive driving techniques</li>
-          <li>Customized focus areas</li>
-        </ul>
-        <button>Enrol</button>
+        <div class="details">
+          <h4>Refresher Driving Lessons</h4>
+          <ul>
+            <li>Rebuild driving confidence</li>
+            <li>Update knowledge of road rules</li>
+            <li>Improve parking and maneuvering</li>
+            <li>Highway driving practice</li>
+            <li>Defensive driving techniques</li>
+            <li>Customized focus areas</li>
+          </ul>
+          <button>Enrol</button>
+        </div>
       </div>
     </div>
   </section>
