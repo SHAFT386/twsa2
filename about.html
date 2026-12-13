@@ -63,52 +63,18 @@
     .hd.in { font-size: 30px; font-weight: 300; }
     .hd.in b { display: inline; font-weight: 700; font-size: inherit; }
     
-    /* Updated Team Grid with Hover Overlay */
     .tgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 48px 0 50px; }
-    .tgrid .team-card { 
-      border: 1px solid #c0392b; 
-      aspect-ratio: 1; 
-      overflow: hidden; 
-      position: relative; 
-      border-radius: 6px;
-    }
-    .tgrid .team-card img { 
-      width: 100%; 
-      height: 100%; 
-      object-fit: cover; 
-      transition: transform 0.5s ease;
-    }
-    .tgrid .team-card:hover img { 
-      transform: scale(1.08); 
-    }
+    .tgrid .team-card { border: 1px solid #c0392b; aspect-ratio: 1; overflow: hidden; position: relative; border-radius: 6px; }
+    .tgrid .team-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .tgrid .team-card:hover img { transform: scale(1.08); }
     .team-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(28, 38, 46, 0.8); /* Dark overlay with slight transparency */
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      color: #fff;
-      text-align: center;
-      padding: 15px;
+      position: absolute; inset: 0; background: rgba(28, 38, 46, 0.8);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.3s ease; color: #fff; text-align: center; padding: 15px;
     }
-    .tgrid .team-card:hover .team-overlay {
-      opacity: 1;
-    }
-    .team-overlay h4 {
-      color: var(--orange);
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .team-overlay p {
-      font-size: 12px;
-      color: #ddd;
-      font-weight: 400;
-    }
+    .tgrid .team-card:hover .team-overlay { opacity: 1; }
+    .team-overlay h4 { color: var(--orange); font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+    .team-overlay p { font-size: 12px; color: #ddd; font-weight: 400; }
     
     .reg { display: flex; gap: 6%; align-items: flex-start; padding: 30px 0 30px; }
     .reg .tx { flex: 1; font-size: 14px; line-height: 1.3; }
@@ -136,7 +102,6 @@
 <body>
 <div class="wrap">
 
-  <!-- SVG Quote Symbol -->
   <svg width="0" height="0" style="position:absolute">
     <symbol id="qm" viewBox="0 0 66 44">
       <path id="qc" d="M0 14A14 14 0 1 1 28 14C28 28 20 38 8 42L5 37C11 34 14 30 14.5 27A14 14 0 0 1 0 14Z"/>
@@ -144,7 +109,6 @@
     </symbol>
   </svg>
 
-  <!-- NAVIGATION -->
   <nav>
     <a class="logo" href="index.html" aria-label="Logo">
       <img src="logo.png" alt="TWSA Logo">
@@ -154,15 +118,7 @@
       <a href="index.html">HOME</a>
       <a class="home" href="about.html">ABOUT US</a>
       <span class="sep"></span>
-      <div class="dropdown" id="dropdown">
-        <a href="#" class="dd">TRAINING<br>PROGRAMMES <svg width="16" height="10" viewBox="0 0 16 10"><path d="M2 2l6 6 6-6" fill="none" stroke="#000" stroke-width="3"/></svg></a>
-        <div class="dropdown-menu">
-          <a href="#">Corporate Training</a>
-          <a href="#">Safety & Compliance</a>
-          <a href="#">Technical Skills</a>
-          <a href="#">Driver Development</a>
-        </div>
-      </div>
+      <a href="training-programs.html">TRAINING<br>PROGRAMMES</a>
       <span class="sep"></span>
       <a href="driving-school.html">DRIVING<br>SCHOOL</a>
       <span class="sep"></span>
@@ -172,12 +128,10 @@
     <a class="btn-start" href="#">Get Started</a>
   </nav>
 
-  <!-- TITLE BAND -->
   <div class="ttlband">
     <h1>ABOUT US</h1>
   </div>
 
-  <!-- ABOUT HERO -->
   <section>
     <div class="a-hero">
       <div class="tx">
@@ -197,7 +151,6 @@
     </div>
   </section>
 
-  <!-- MISSION & VISION -->
   <section class="pad">
     <h2 class="hd"><span>Our</span><b>Mission &amp; Vision.</b></h2>
     <div class="mv">
@@ -210,7 +163,6 @@
     </div>
   </section>
 
-  <!-- CORE CAPABILITIES -->
   <section class="pad">
     <h2 class="hd"><span>Our</span><b>Core Capabilities</b></h2>
     <div class="cap2">
@@ -241,7 +193,6 @@
     </div>
   </section>
 
-  <!-- APPROACH -->
   <section class="appr">
     <div class="l">
       <div class="gray">
@@ -268,7 +219,6 @@
     </div>
   </section>
 
-  <!-- TEAM -->
   <section>
     <div class="team">
       <div class="tx">
@@ -282,7 +232,6 @@
       </div>
     </div>
     
-    <!-- Updated Team Grid with Hover Text Overlay -->
     <div class="tgrid">
       <div class="team-card">
         <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John Doe">
@@ -343,7 +292,6 @@
     </div>
   </section>
 
-  <!-- REGISTRATIONS -->
   <section style="border-bottom:0; padding-top:40px;">
     <h2 class="hd"><span>Registrations &amp;</span><b>Professional Affiliations</b></h2>
     <div class="reg">
@@ -357,7 +305,6 @@
     </div>
   </section>
 
-  <!-- MARQUEE 1 -->
   <div class="strip">
     <div class="arrow prev">
       <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#ff5a00" stroke-width="2"><path d="M12 4L4 13l8 9M20 4l-8 9 8 9"/></svg>
@@ -368,13 +315,11 @@
     </div>
   </div>
 
-  <!-- CLIENTS & PARTNERS -->
   <section style="border-top:1px solid #000; border-bottom:0; padding-top:44px;">
     <h2 class="hd"><span>Our</span><b>Clients &amp; Partners</b></h2>
     <p class="sub2">Building Partnerships. Delivering Results.</p>
   </section>
 
-  <!-- MARQUEE 2 -->
   <div class="strip">
     <div class="arrow prev">
       <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#ff5a00" stroke-width="2"><path d="M12 4L4 13l8 9M20 4l-8 9 8 9"/></svg>
@@ -386,14 +331,19 @@
   </div>
   <div style="border-bottom:1px solid #000; height:50px;"></div>
 
-  <!-- QUOTE & TAGLINE -->
   <div class="quote">
     <svg class="qs"><use href="#qm"/></svg>
     <p>To empower people, strengthen organisations &amp; contribute to safer, more productive workplaces.</p>
   </div>
-  <div class="tagline">Building Skills. Advancing Safety. Delivering Excellence.</div>
+  <div class="tagline-marquee">
+    <div class="tagline-track">
+      <span>Building Skills. Advancing Safety. Delivering Excellence.</span>
+      <span>Building Skills. Advancing Safety. Delivering Excellence.</span>
+      <span>Building Skills. Advancing Safety. Delivering Excellence.</span>
+      <span>Building Skills. Advancing Safety. Delivering Excellence.</span>
+    </div>
+  </div>
 
-  <!-- CONTACT -->
   <section id="contact">
     <div class="contact-header">
       <div class="image-container">
@@ -411,14 +361,17 @@
     </form>
   </section>
 
-  <!-- FOOTER -->
   <footer>
     <div class="footer-logo">
-      <img src="logo.png" alt="TWSA Logo">
+      <img src="logo1.png" alt="TWSA Logo">
     </div>
     <div class="col">
       <h4>Quick Links</h4>
-      <p>Home</p><p>About Us</p><p>Programs</p><p>Projects</p><p>Contact</p>
+      <p><a href="index.html" style="color: inherit; text-decoration: none;">Home</a></p>
+      <p><a href="about.html" style="color: inherit; text-decoration: none;">About Us</a></p>
+      <p><a href="training-programs.html" style="color: inherit; text-decoration: none;">Programs</a></p>
+      <p><a href="driving-school.html" style="color: inherit; text-decoration: none;">Driving School</a></p>
+      <p><a href="contact.html" style="color: inherit; text-decoration: none;">Contact</a></p>
     </div>
     <div class="col">
       <h4>Contact Us:</h4>
@@ -429,11 +382,12 @@
           <p>Web: www.twsa.ug</p>
           <p>Address: Kyanja ring road, Opp Kyanja Mosque</p>
         </div>
-        <div class="soc">
-          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <div class="soc">
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
           <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
         </div>
       </div>
     </div>
@@ -442,7 +396,6 @@
 
 </div>
 
-<!-- FLOATING ACTION BUTTON (FAB) -->
 <div class="fab-container">
   <div class="fab-menu">
     <a href="tel:+256707128978" class="fab-item phone" aria-label="Call Us"><i class="fas fa-phone-alt"></i></a>

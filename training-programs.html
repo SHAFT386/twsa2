@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Training Programmes - TWSA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .qs{width:72px;height:48px;fill:var(--cy);display:block}
+
+    /* Hero slider */
+    .t-hero{padding:48px 7% 28px;border-bottom:1px solid #000;min-height:330px;position:relative}
+    .t-hero .slide{display:none}
+    .t-hero .slide.on{display:block; animation: fadeIn 0.8s ease;}
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    
+    .t-hero h1{color:var(--blue);font-size:clamp(28px,3.4vw,38px);font-weight:700;line-height:1.2;margin-bottom:22px}
+    .t-hero p{max-width:560px;font-size:18px;line-height:1.4;font-weight:400;margin-bottom:26px}
+    .t-btn{display:inline-block;border:1px solid #ff5a00;border-radius:22px;padding:10px 20px;font-weight:600;font-size:15px;color:#000;background:#fff;text-decoration:none;cursor:pointer; transition: background .2s;}
+    .t-btn:hover { background: #ff5a00; color: #fff; }
+    
+    .dots{display:flex;gap:14px;justify-content:center;margin-top:34px}
+    .dots button{width:16px;height:16px;border-radius:50%;border:1px solid #444;background:#fff;padding:0;cursor:pointer; transition: background .2s;}
+    .dots button.on{background:#ff5a00;border-color:#ff5a00}
+
+    /* Tabs */
+    .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:18px 3% 0}
+    .tabs button{font-family:inherit;font-size:16px;font-weight:600;line-height:1.3;background:#f4f4f4;color:#1c262e;border:1px solid transparent;border-radius:8px;padding:14px 16px;cursor:pointer;min-height:58px; transition: background .2s, color .2s;}
+    .tabs button.on{background:#ff5a00;color:#fff;border-color:#c94700}
+
+    /* Programme panel */
+    .panel{background:#f4f4f4;border-radius:8px;margin:18px 3% 60px;padding:40px 6% 56px}
+    .panel h2{font-size:22px;font-weight:700;color:#1c262e;margin-bottom:14px}
+    .panel .tag{font-style:italic;font-size:14px;font-weight:500;margin-bottom:14px}
+    .panel .desc{font-size:14px;line-height:1.4;max-width:620px;margin-bottom:46px}
+    .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:38px 38px}
+    .card{background:#fff;padding:0 0 30px;display:flex;flex-direction:column;border: 1.5px solid #eee; border-radius: 12px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s;}
+    .card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+    .card .img{background:#000;aspect-ratio:2.43/1; overflow: hidden;}
+    .card .img img { width: 100%; height: 100%; object-fit: cover; }
+    .card h3{font-size:18px;font-weight:700;line-height:1.3;color:#1c262e;margin:22px 20px 18px}
+    .card .d{font-size:12px;line-height:1.3;margin:0 20px 14px}
+    .card ul{list-style:none;margin:0 20px 28px;border-left:2px solid #000;padding-left:8px}
+    .card li{font-size:12px;line-height:1.5}
+    .card .enrol{margin:auto 20px 0;align-self:flex-start;font-family:inherit;font-size:13px;font-weight:600;color:#000;background:#fff;border:1px solid #ff5a00;padding:3px 7px;text-decoration:none; transition: background .2s, color .2s;}
+    .card .enrol:hover { background: #ff5a00; color: #fff; }
+
+    /* Shared section heads */
+    .sec{padding:56px 3% 60px}.sec.g{background:#f4f4f4}
+    .sec h2.st{text-align:center;color:var(--blue);font-size:clamp(26px,3.2vw,32px);font-weight:800;text-transform:uppercase;line-height:1.2}
+    .sec .sub{text-align:center;font-style:italic;font-weight:700;font-size:15px;margin:12px 0 18px}
+    .sec .intro{text-align:center;font-size:14px;line-height:1.4;max-width:540px;margin:0 auto 30px;hyphens:auto}
+
+    /* Training process */
+    .sec h3.pt{text-align:center;color:var(--blue);font-size:20px;font-weight:700;margin:34px 0 32px}
+    .proc{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 28px}
+    .pc{background:#fff;border-radius:14px;padding:26px 24px 28px;text-align:center;font-size:11px;line-height:1.35;hyphens:auto}
+    .pc .ic{width:44px;height:44px;background:#000;margin:0 auto 14px}
+    .pc h4{color:var(--cy);font-size:16px;font-weight:600;line-height:1.3;margin-bottom:12px}
+
+    /* Who training is for */
+    .who{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px;align-items:stretch}
+    .who .tx{font-size:15px;line-height:1.3;hyphens:auto}
+    .who h4{color:var(--blue);font-size:16px;font-weight:700;margin:22px 0 14px}
+    .who ul{list-style:none;border-left:1px solid var(--blue);padding-left:6px}
+    .who li{font-size:12px;line-height:1.4;margin-bottom:9px}
+    .who .cl{color:var(--cy);font-size:19px;font-weight:500;line-height:1.35;margin-top:44px}
+    .who .img{background:#000;border-radius:8px;min-height:340px; overflow: hidden;}
+    .who .img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Delivery methods */
+    .meth{display:grid;grid-template-columns:repeat(6,1fr);gap:22px 28px;margin-top:6px}
+    .mc{grid-column:span 2;background:#fff;border-radius:14px;padding:16px 22px 22px;text-align:center;font-size:11px;line-height:1.35;hyphens:auto}
+    .mc:nth-child(4){grid-column:2/4}.mc:nth-child(5){grid-column:4/6}
+    .mc h4{color:var(--cy);font-size:15px;font-weight:600;line-height:1.3}
+    .mc h4::after{content:"";display:block;width:26px;height:2px;background:var(--cy);margin:7px auto 12px}
+
+    /* Quote panel and tagline */
+    .quote{background:#1c262e;padding:56px 80px 44px}
+    .quote .qs{width:46px;height:31px;fill:#0a9be0;margin-bottom:34px}
+    .quote p{color:#0a9be0;font-style:italic;font-weight:500;font-size:19px;line-height:1.3;max-width:560px}
+
+    @media(max-width:800px){
+      .proc{grid-template-columns:1fr}
+      .who{grid-template-columns:1fr}
+      .who .img{min-height:220px}
+      .meth{grid-template-columns:1fr}
+      .mc,.mc:nth-child(4),.mc:nth-child(5){grid-column:auto}
+      .sec{padding:40px 5% 44px}
+      .tabs{grid-template-columns:1fr}
+      .pgrid{grid-template-columns:1fr}
+      .t-hero{padding:36px 6% 24px}
+      .t-hero p{font-size:16px}
+      .panel{padding:28px 5% 36px}
+      .quote{padding:40px 28px 32px}
+      .quote p{font-size:17px}
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="qm" viewBox="0 0 66 44">
+      <path id="qc" d="M0 14A14 14 0 1 1 28 14C28 28 20 38 8 42L5 37C11 34 14 30 14.5 27A14 14 0 0 1 0 14Z"/>
+      <use href="#qc" x="38"/>
+    </symbol>
+  </svg>
+
+  <nav>
+    <a class="logo" href="index.html" aria-label="Logo">
+      <img src="logo.png" alt="TWSA Logo">
+    </a>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="menu">
+      <a href="index.html">HOME</a>
+      <a href="about.html">ABOUT US</a>
+      <span class="sep"></span>
+      <a class="home" href="training.html">TRAINING<br>PROGRAMMES</a>
+      <span class="sep"></span>
+      <a href="driving-school.html">DRIVING<br>SCHOOL</a>
+      <span class="sep"></span>
+      <a href="contact.html">CONTACT US</a>
+      <span class="sep"></span>
+    </div>
+    <a class="btn-start" href="#">Get Started</a>
+  </nav>
+
+  <header class="t-hero" id="hero"></header>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <section class="panel" id="panel" aria-live="polite"></section>
+
+  <section class="sec g" id="process">
+    <h2 class="st">How We Deliver Our Training</h2>
+    <p class="sub">A Structured Approach to Effective Learning.</p>
+    <p class="intro">At TWSA, we follow a structured training process that combines theoretical instruction, practical exercises and participant evaluation to ensure effective learning and skills development.</p>
+    <h3 class="pt">Our Training Process</h3>
+    <div class="proc">
+      <div class="pc"><div class="ic"></div><h4>Training Needs<br>Assessment</h4>Identifying client requirements, participant experience and specific training objectives.</div>
+      <div class="pc"><div class="ic"></div><h4>Planning &amp;<br>Preparation</h4>Developing suitable training programmes, preparing learning materials and organising practical sessions.</div>
+      <div class="pc"><div class="ic"></div><h4>Pre-Training<br>Assessment</h4>Evaluating participants' existing knowledge to establish their understanding before training begins.</div>
+      <div class="pc"><div class="ic"></div><h4>Professional<br>Training Delivery</h4>Providing structured instruction through theoretical lessons, demonstrations and practical exercises.</div>
+      <div class="pc"><div class="ic"></div><h4>Post-Training<br>Assessment</h4>Evaluating participants' knowledge, understanding and skills gained during the programme.</div>
+      <div class="pc"><div class="ic"></div><h4>Certification &amp;<br>Follow-Up</h4>Providing relevant training documentation and certification where applicable, alongside feedback and recommendations for continuous improvement.</div>
+    </div>
+  </section>
+
+  <section class="sec" id="audience">
+    <h2 class="st">Who Our Training Is Designed For</h2>
+    <p class="sub">Building Competence Across Different Industries.</p>
+    <div class="who">
+      <div class="tx">
+        <p>Our training programmes are designed for individuals, professionals and organisations seeking to improve workforce skills, strengthen safety practices and develop technical competence.</p>
+        <h4>Our Target Participants Include:</h4>
+        <ul>
+          <li>Industrial &amp; Manufacturing Workers</li>
+          <li>Oil &amp; Gas Personnel</li>
+          <li>Construction &amp; Engineering Professionals</li>
+          <li>Safety Officers &amp; HSE Personnel</li>
+          <li>Emergency Response Teams</li>
+          <li>Technical &amp; Maintenance Personnel</li>
+          <li>Corporate Employees</li>
+          <li>Organisations &amp; Institutional Workforces</li>
+        </ul>
+        <p class="cl">Whether you are an individual seeking professional development or an organisation looking to strengthen workforce competence, TWSA provides training solutions suited to your requirements.</p>
+      </div>
+      <div class="img">
+        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=800&auto=format&fit=crop" alt="Training Audience">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec g" id="methods">
+    <h2 class="st">Our Training Delivery Methods</h2>
+    <p class="sub">Flexible Learning. Practical Experience. Effective Results.</p>
+    <p class="intro">At TWSA, we follow a structured training process that combines theoretical instruction, practical exercises and participant evaluation to ensure effective learning and skills development.</p>
+    <div class="meth">
+      <div class="mc"><h4>Classroom-Based<br>Training</h4>Structured theoretical instruction covering essential concepts, procedures, safety standards and industry practices.</div>
+      <div class="mc"><h4>Practical<br>Demonstrations</h4>Instructor-led demonstrations that help participants understand equipment, techniques and safe working procedures.</div>
+      <div class="mc"><h4>Hands-On<br>Practical Exercises</h4>Interactive training sessions where participants apply acquired knowledge and develop practical skills.</div>
+      <div class="mc"><h4>On-Site<br>Training</h4>Training delivered at client facilities to address specific workplace conditions, operational activities and organisational requirements.</div>
+      <div class="mc"><h4>Group &amp;<br>Corporate Training</h4>Organised training sessions designed to develop the knowledge and competencies of teams and entire workforces.</div>
+    </div>
+  </section>
+
+  <div class="quote">
+    <svg class="qs"><use href="#qm"/></svg>
+    <p>To empower people, strengthen organisations &amp; contribute to safer, more productive workplaces.</p>
+  </div>
+  
+  <!-- Marquee Tagline -->
+  <div class="tagline-marquee">
+    <div class="tagline-track">
+      <span>Building Skills. Advancing Safety. Delivering Excellence.</span>
+      <span>Building Skills. Advancing Safety. Delivering Excellence.</span>
+      <span>Building Skills. Advancing Safety. Delivering Excellence.</span>
+      <span>Building Skills. Advancing Safety. Delivering Excellence.</span>
+    </div>
+  </div>
+
+  <section id="contact">
+    <div class="contact-header">
+      <div class="image-container">
+        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=800&auto=format&fit=crop" alt="Contact Us">
+      </div>
+      <div class="blue-divider"></div>
+      <div class="contact-title">CONTACT US</div>
+    </div>
+    <form class="form" id="contactForm" novalidate>
+      <input class="f" type="text" name="name" placeholder="Full Names" aria-label="Full Names">
+      <input class="f" type="tel" name="phone" placeholder="Phone Number" aria-label="Phone Number">
+      <input class="f" type="email" name="email" placeholder="Email" aria-label="Email">
+      <textarea class="f m" name="message" placeholder="Message" aria-label="Message"></textarea>
+      <div class="sub"><button type="submit">SUBMIT</button></div>
+    </form>
+  </section>
+
+  <footer>
+    <div class="footer-logo">
+      <img src="logo1.png" alt="TWSA Logo">
+    </div>
+    <div class="col">
+      <h4>Quick Links</h4>
+      <p><a href="index.html" style="color: inherit; text-decoration: none;">Home</a></p>
+      <p><a href="about.html" style="color: inherit; text-decoration: none;">About Us</a></p>
+      <p><a href="training.html" style="color: inherit; text-decoration: none;">Programs</a></p>
+      <p><a href="driving-school.html" style="color: inherit; text-decoration: none;">Driving School</a></p>
+      <p><a href="contact.html" style="color: inherit; text-decoration: none;">Contact</a></p>
+    </div>
+    <div class="col">
+      <h4>Contact Us:</h4>
+      <div class="footer-contact-row">
+        <div class="footer-contact-details">
+          <p>Phone: +256 707 128 978</p>
+          <p>Email: info@twsa.ug</p>
+          <p>Web: www.twsa.ug</p>
+          <p>Address: Kyanja ring road, Opp Kyanja Mosque</p>
+        </div>
+        <div class="soc">
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <p class="copy">ALL RIGHTS RESERVED | TWSA TRADING COMPANY LTD</p>
+  </footer>
+
+</div>
+
+<div class="fab-container">
+  <div class="fab-menu">
+    <a href="tel:+256707128978" class="fab-item phone" aria-label="Call Us"><i class="fas fa-phone-alt"></i></a>
+    <a href="https://wa.me/256707128978" target="_blank" class="fab-item whatsapp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://linkedin.com" target="_blank" class="fab-item linkedin" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://tiktok.com" target="_blank" class="fab-item tiktok" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+  </div>
+  <button class="fab-main" id="fabMain" aria-label="Open Contact Menu">
+    <i class="fas fa-share-alt"></i>
+  </button>
+</div>
+
+<script src="script.js"></script>
+<script>
+/* Edit the text below to change what each tab and hero slide shows. */
+var CATS = [
+ {tab:"Technical & Industrial Training",
+  hero:"Technical Skills.<br>Industrial Competence.<br>Reliable Performance.",
+  lead:"Specialised technical programmes and practical skills development that support industrial operations and workforce competence.",
+  title:"Technical & Industrial Training",
+  tag:"Practical Skills for Industry.",
+  desc:"Build hands-on technical skills and industrial knowledge that improve productivity, quality of work and safe operations.",
+  cards:[
+   {t:"Industrial Equipment Operation",d:"Safe and correct operation of workplace machinery and equipment.",l:["Equipment controls and functions","Pre-operation safety checks","Safe operating procedures","Load handling basics","Routine care and reporting","Practical operating sessions"], img:"https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?q=80&w=600&auto=format&fit=crop"},
+   {t:"Electrical Installation Basics",d:"Introduction to electrical principles, tools and safe working practices.",l:["Electrical safety principles","Tools and test equipment","Basic wiring and circuits","Fault identification","Standards and good practice","Practical installation tasks"], img:"https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=600&auto=format&fit=crop"},
+   {t:"Mechanical Maintenance Fundamentals",d:"Core maintenance skills to keep plant and equipment running reliably.",l:["Maintenance planning","Inspection and servicing","Lubrication and wear","Fasteners, belts and bearings","Troubleshooting basics","Maintenance record keeping"], img:"https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=600&auto=format&fit=crop"},
+   {t:"Welding & Fabrication Basics",d:"Practical introduction to welding processes and metal fabrication.",l:["Welding safety and PPE","Common welding processes","Joint preparation","Cutting and shaping metal","Quality and inspection","Practical welding practice"], img:"https://images.unsplash.com/photo-1565008447742-97f6f38c985c?q=80&w=600&auto=format&fit=crop"}]},
+ {tab:"Occupational Health, Safety & Emergency Response",
+  hero:"Building Safer Workplaces.<br>Protecting Lives.",
+  lead:"Develop essential workplace safety skills, improve hazard awareness and gain practical knowledge to prevent accidents and respond effectively to emergencies.",
+  title:"Occupational Health, Safety & Emergency Response",
+  tag:"Building Safer Workplaces. Protecting Lives.",
+  desc:"Develop essential workplace safety skills, improve hazard awareness and gain practical knowledge to prevent accidents and respond effectively to emergencies.",
+  cards:[
+   {t:"Occupational Health & Safety Training",d:"Training on workplace hazards, risk assessment & safety practices.",l:["Workplace hazard awareness","Risk assessment basics","Personal protective equipment","Safe work procedures","Incident reporting","Health and safety responsibilities"], img:"https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?q=80&w=600&auto=format&fit=crop"},
+   {t:"Risk Assessment & Hazard Control",d:"Identify, evaluate and control risks before they cause harm.",l:["Hazard identification","Risk rating and ranking","Control measures","Safety inspections","Safety documentation","Practical risk assessment exercise"], img:"https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=600&auto=format&fit=crop"},
+   {t:"First Aid & Emergency Care",d:"Practical first aid skills for responding to injuries and medical emergencies.",l:["Assessing a casualty","Basic life support","Bleeding, burns and fractures","Managing shock","First aid kits and equipment","Practical first aid drills"], img:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=600&auto=format&fit=crop"},
+   {t:"Fire Safety & Prevention",d:"Fire prevention, detection and response for workplace teams.",l:["Causes of fire","Fire prevention measures","Types of extinguishers","Using fire equipment","Evacuation procedures","Practical fire drills"], img:"https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?q=80&w=600&auto=format&fit=crop"}]},
+ {tab:"Rescue & Emergency Operations",
+  hero:"Ready to Respond.<br>Trained to Rescue.",
+  lead:"Equipping individuals and workplace teams with practical knowledge and skills to respond effectively to emergencies and rescue situations.",
+  title:"Rescue & Emergency Operations",
+  tag:"Prepared for the Unexpected.",
+  desc:"Practical rescue and emergency response training that prepares teams to act quickly, safely and effectively when it matters most.",
+  cards:[
+   {t:"Emergency Response Planning",d:"Plan, organise and coordinate workplace emergency response.",l:["Emergency plans and roles","Alarm and communication","Assembly points and headcount","Coordinating with services","Reviewing and improving plans","Scenario-based exercises"], img:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=600&auto=format&fit=crop"},
+   {t:"Fire Fighting & Rescue Basics",d:"Entry-level fire fighting and rescue techniques for workplace teams.",l:["Fire behaviour","Extinguisher and hose use","Search and rescue basics","Casualty handling","Team communication","Practical rescue drills"], img:"https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=600&auto=format&fit=crop"},
+   {t:"Working at Height Rescue",d:"Safe work at height and basic rescue from elevated positions.",l:["Height hazards and controls","Harnesses and anchor points","Equipment inspection","Rescue planning","Basic rescue techniques","Practical height sessions"], img:"https://images.unsplash.com/photo-1565008447742-97f6f38c985c?q=80&w=600&auto=format&fit=crop"},
+   {t:"Confined Space Awareness",d:"Understand the risks of confined spaces and how to respond safely.",l:["Confined space hazards","Permits and entry control","Atmospheric testing","Ventilation and monitoring","Emergency procedures","Practical awareness exercise"], img:"https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?q=80&w=600&auto=format&fit=crop"}]}
+];
+
+var cur = 0;
+var autoSlideInterval;
+var hero = document.getElementById('hero'), tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+function render(){
+  hero.innerHTML = CATS.map(function(c,i){
+    return '<div class="slide'+(i===cur?' on':'')+'"><h1>'+c.hero+'</h1><p>'+esc(c.lead)+'</p><a class="t-btn" href="#panel">Explore Our Programmes</a></div>';
+  }).join('') + '<div class="dots">'+CATS.map(function(c,i){
+    return '<button type="button" class="'+(i===cur?'on':'')+'" aria-label="Show '+esc(c.tab)+'" data-i="'+i+'"></button>';
+  }).join('')+'</div>';
+  
+  tabs.innerHTML = CATS.map(function(c,i){
+    return '<button type="button" role="tab" aria-selected="'+(i===cur)+'" class="'+(i===cur?'on':'')+'" data-i="'+i+'">'+esc(c.tab)+'</button>';
+  }).join('');
+  
+  var c = CATS[cur];
+  panel.innerHTML = '<h2>'+esc(c.title)+'</h2><p class="tag">'+esc(c.tag)+'</p><p class="desc">'+esc(c.desc)+'</p><div class="pgrid">'+
+    c.cards.map(function(k){
+      return '<article class="card"><div class="img"><img src="'+k.img+'" alt="'+esc(k.t)+'"></div><h3>'+esc(k.t)+'</h3><p class="d">'+esc(k.d)+'</p><ul>'+
+        k.l.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul><a class="enrol" href="#contact">Enrol</a></article>';
+    }).join('')+'</div>';
+}
+
+function startAutoSlide() {
+  clearInterval(autoSlideInterval);
+  autoSlideInterval = setInterval(function() {
+    cur = (cur + 1) % CATS.length;
+    render();
+  }, 5000);
+}
+
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-i]');
+  if(!b) return;
+  cur = +b.getAttribute('data-i');
+  render();
+  startAutoSlide();
+});
+
+render();
+startAutoSlide();
+</script>
+</body>
+</html>

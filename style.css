@@ -105,10 +105,48 @@ nav {
   text-align: left;
   line-height: 1.15;
   transition: background .2s, color .2s;
-  border-radius: 0 0 22px 22px;
+  border-radius: 0 0 9px 9px;
   background: transparent;
   color: var(--ink);
   cursor: pointer;
+}
+/* Marquee for Tagline */
+.tagline-marquee {
+  overflow: hidden;
+  background: #fff;
+  padding: 24px 0;
+  white-space: nowrap;
+  position: relative;
+  border-bottom: 1px solid #eee;
+}
+
+.tagline-track {
+  display: inline-block;
+  animation: scrollTagline 25s linear infinite;
+}
+
+.tagline-track span {
+  color: var(--orange);
+  font-size: 20px;
+  font-weight: 400;
+  padding: 0 30px;
+  position: relative;
+}
+
+.tagline-track span::after {
+  content: "•";
+  position: absolute;
+  right: 0;
+  color: var(--orange);
+}
+
+@keyframes scrollTagline {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 700px) {
+  .tagline-track span { font-size: 17px; padding: 0 20px; }
 }
 .menu > a:hover,
 .menu > a:focus-visible,

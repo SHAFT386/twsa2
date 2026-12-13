@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Driving School - TWSA</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
   <style>
@@ -14,11 +14,20 @@
     
     .tabs { display: flex; align-items: center; gap: 10px; }
     .tabs .ar { background: none; border: 0; cursor: pointer; padding: 0 2px; }
-    #tabs { flex: 1; display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; }
-    #tabs button { flex: 1 0 170px; background: #f4f4f4; border: 0; border-radius: 6px; padding: 16px 8px; font: 600 15px 'Montserrat', Arial, sans-serif; cursor: pointer; color: #111; transition: background .2s, color .2s; }
+    #tabs { 
+      flex: 1; display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; 
+      scroll-behavior: smooth; position: relative;
+    }
+    #tabs::-webkit-scrollbar { display: none; }
+    
+    #tabs button { 
+      flex: 1 0 170px; background: #f4f4f4; border: 0; border-radius: 6px; padding: 16px 8px; 
+      font: 600 15px 'Montserrat', Arial, sans-serif; cursor: pointer; color: #111; 
+      transition: background .2s, color .2s, transform .2s; 
+    }
     #tabs button.on, #tabs button:hover { background: var(--orange); color: #fff; }
     
-    .panel { background: #f4f4f4; border-radius: 8px; display: flex; gap: 6%; padding: 30px 34px; margin: 22px 0 50px; }
+    .panel { background: #f4f4f4; border-radius: 12px; display: flex; gap: 6%; padding: 30px 34px; margin: 22px 0 50px; border: 1.5px solid #eee; }
     .panel .l { flex: 1; font-size: 11px; line-height: 1.5; }
     .panel .r { flex: 1; background: #000; border-radius: 8px; min-height: 240px; overflow: hidden; }
     .panel .r img { width: 100%; height: 100%; object-fit: cover; }
@@ -30,124 +39,29 @@
     .fee span { padding: 4px 10px; font-size: 12px; font-weight: 600; color: #fff; background: #000; }
     .fee span+span { background: #00aaff; }
     
-    /* Programs Grid */
-    .progs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; padding: 10px 0 60px; }
-    .pc { 
-      background: #f4f4f4; 
-      border-radius: 8px; 
-      overflow: hidden; 
-      position: relative;
-      aspect-ratio: 1 / 1.1; /* Tall shape for the image */
-      cursor: pointer;
-      transition: transform .3s, box-shadow .3s; 
-    }
-    .pc:hover { 
-      transform: translateY(-5px); 
-      box-shadow: 0 10px 25px rgba(0,0,0,0.15); 
-    }
-    
-    .pc .im { 
-      width: 100%; 
-      height: 100%; 
-      overflow: hidden; 
-    }
-    .pc .im img { 
-      width: 100%; 
-      height: 100%; 
-      object-fit: cover; 
-      transition: transform .5s; 
-    }
-    .pc:hover .im img { 
-      transform: scale(1.08); 
-    }
+    .qs { width: 72px; height: 48px; fill: var(--cy); display: block; }
+    .quote { background: #1c262e; padding: 56px 80px 44px; }
+    .quote .qs { width: 46px; height: 31px; fill: #0a9be0; margin-bottom: 34px; }
+    .quote p { color: #0a9be0; font-style: italic; font-weight: 500; font-size: 19px; line-height: 1.3; max-width: 560px; }
+    .tagline { background: #fff; color: #ff5a00; text-align: center; font-size: 20px; font-weight: 400; font-style: normal; padding: 34px 20px 40px; }
 
-    /* The Details Overlay - Bottom Half */
-    .pc .details {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 55%; /* Covers roughly half of the image */
-      background: #ffffff; /* Solid white background */
-      color: var(--ink);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      /* Hidden by default */
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(100%); /* Start off-screen */
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      border-top: 1px solid #eee;
-    }
-
-    /* Show details on hover */
-    .pc:hover .details {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0); /* Slide up */
-    }
-
-    .pc .details h4 { 
-      font-size: 16px; 
-      font-weight: 700; 
-      color: var(--blue); 
-      margin-bottom: 10px;
-      line-height: 1.2;
-    }
-    .pc .details ul { 
-      list-style: none; 
-      border-left: 2px solid var(--blue); 
-      padding-left: 10px; 
-      font-size: 11px; 
-      line-height: 1.5; 
-      margin-bottom: 15px;
-      flex-grow: 1; /* Pushes button to bottom */
-      overflow-y: auto; /* Allows scrolling if list is too long */
-    }
-    .pc .details li {
-      margin-bottom: 4px;
-      color: #333;
-    }
-    .pc .details button { 
-      align-self: flex-start;
-      border: 1.5px solid var(--orange); 
-      background: transparent; 
-      color: var(--ink);
-      padding: 6px 16px; 
-      font: 600 11px 'Montserrat', Arial, sans-serif; 
-      cursor: pointer; 
-      border-radius: 22px; 
-      transition: background .2s, color .2s;
-      margin-top: auto;
-    }
-    .pc .details button:hover { 
-      background: var(--orange); 
-      color: #fff; 
-    }
-    
     @media(max-width: 800px) {
       .panel { flex-direction: column; padding: 22px; }
-      .progs { grid-template-columns: 1fr; }
-      
-      /* On mobile, revert to static layout so content is fully visible */
-      .pc { aspect-ratio: auto; }
-      .pc .im { height: 200px; }
-      .pc .details {
-        position: static;
-        opacity: 1;
-        visibility: visible;
-        transform: none;
-        background: #f4f4f4;
-        color: var(--ink);
-        border: none;
-        height: auto;
-      }
+      .quote { padding: 40px 28px 32px; }
+      .quote p { font-size: 17px; }
+      .tagline { font-size: 17px; }
+      #tabs button { flex: 1 0 140px; font-size: 13px; padding: 12px 6px; }
     }
   </style>
 </head>
 <body>
+
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="qm" viewBox="0 0 66 44">
+      <path id="qc" d="M0 14A14 14 0 1 1 28 14C28 28 20 38 8 42L5 37C11 34 14 30 14.5 27A14 14 0 0 1 0 14Z"/>
+      <use href="#qc" x="38"/>
+    </symbol>
+  </svg>
 
   <nav>
     <a class="logo" href="index.html" aria-label="Logo">
@@ -158,15 +72,7 @@
       <a href="index.html">HOME</a>
       <a href="about.html">ABOUT US</a>
       <span class="sep"></span>
-      <div class="dropdown" id="dropdown">
-        <a href="#" class="dd">TRAINING<br>PROGRAMMES <svg width="16" height="10" viewBox="0 0 16 10"><path d="M2 2l6 6 6-6" fill="none" stroke="#000" stroke-width="3"/></svg></a>
-        <div class="dropdown-menu">
-          <a href="#">Corporate Training</a>
-          <a href="#">Safety & Compliance</a>
-          <a href="#">Technical Skills</a>
-          <a href="#">Driver Development</a>
-        </div>
-      </div>
+      <a href="training-programs.html">TRAINING<br>PROGRAMMES</a>
       <span class="sep"></span>
       <a class="home" href="driving-school.html">DRIVING<br>SCHOOL</a>
       <span class="sep"></span>
@@ -207,99 +113,41 @@
     <div class="tabs">
       <button class="ar" id="tl" aria-label="Previous"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#ff5a00" stroke-width="2"><path d="M12 4L4 13l8 9M20 4l-8 9 8 9"/></svg></button>
       <div id="tabs">
-        <button>Motorcycle<br>Riding Training</button>
-        <button>Defensive Driving</button>
-        <button class="on">Beginner<br>Driving Lessons</button>
-        <button>Refresher Driving</button>
-        <button>Corporate<br>Driver Training</button>
+        <button data-course="motorcycle">Motorcycle<br>Riding Training</button>
+        <button data-course="defensive">Defensive Driving</button>
+        <button class="on" data-course="beginner">Beginner<br>Driving Lessons</button>
+        <button data-course="refresher">Refresher Driving</button>
+        <button data-course="corporate">Corporate<br>Driver Training</button>
       </div>
       <button class="ar" id="tr" aria-label="Next"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#ff5a00" stroke-width="2"><path d="M6 4l8 9-8 9M14 4l8 9-8 9"/></svg></button>
     </div>
     
-    <div class="panel">
+    <div class="panel" id="coursePanel">
       <div class="l">
-        <h5>Course Overview</h5>
-        <p>A structured driving programme designed for beginners with little or no driving experience. Learners develop essential driving skills through guided practical lessons and theoretical instruction.</p>
-        <h5>Course Schedule</h5>
-        <ul>
-          <li><b>Duration:</b> 3 weeks.</li>
-          <li><b>Training days:</b> 5 days per week.</li>
-          <li><b>Total:</b> 15 sessions</li>
-        </ul>
-        <div class="fee"><span>Training Fee:</span><span>UGX 362,500</span></div>
-        <h5>What you will learn</h5>
-        <ul>
-          <li>Understanding of vehicle controls and operation.</li>
-          <li>Knowledge of traffic rules and road signs.</li>
-          <li>Starting, stopping and steering techniques.</li>
-          <li>Parking and reversing skills.</li>
-          <li>Practical road driving experience.</li>
-          <li>Confidence and preparation for independent driving.</li>
-        </ul>
+        <div id="courseContent"></div>
         <a class="pill" href="#contact" style="margin-top:10px;padding:5px 16px;font-size:11px">Get Started</a>
       </div>
       <div class="r">
-        <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=800&auto=format&fit=crop" alt="Driving Lesson">
-      </div>
-    </div>
-
-    <div class="progs" id="prices">
-      <div class="pc">
-        <div class="im"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=600&auto=format&fit=crop" alt="Beginner"></div>
-        <div class="details">
-          <h4>Beginner Driving Lessons</h4>
-          <ul>
-            <li>Basic vehicle controls</li>
-            <li>Traffic rules and regulations</li>
-            <li>Road signs and markings</li>
-            <li>Starting, stopping and steering</li>
-            <li>Parking and reversing techniques</li>
-            <li>Practical road driving</li>
-          </ul>
-          <button>Enrol</button>
-        </div>
-      </div>
-      <div class="pc">
-        <div class="im"><img src="https://images.unsplash.com/photo-1590362891991-f776e747a588?q=80&w=600&auto=format&fit=crop" alt="Defensive"></div>
-        <div class="details">
-          <h4>Defensive Driving Training</h4>
-          <ul>
-            <li>Defensive driving principles</li>
-            <li>Road safety regulations</li>
-            <li>Hazard identification</li>
-            <li>Accident prevention techniques</li>
-            <li>Vehicle inspection and maintenance</li>
-            <li>Emergency driving response</li>
-          </ul>
-          <button>Enrol</button>
-        </div>
-      </div>
-      <div class="pc">
-        <div class="im"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=600&auto=format&fit=crop" alt="Refresher"></div>
-        <div class="details">
-          <h4>Refresher Driving Lessons</h4>
-          <ul>
-            <li>Rebuild driving confidence</li>
-            <li>Update knowledge of road rules</li>
-            <li>Improve parking and maneuvering</li>
-            <li>Highway driving practice</li>
-            <li>Defensive driving techniques</li>
-            <li>Customized focus areas</li>
-          </ul>
-          <button>Enrol</button>
-        </div>
+        <img id="courseImage" src="" alt="Driving Lesson">
       </div>
     </div>
   </section>
 
   <div class="quote">
-    <div class="qm">&rdquo;</div>
+    <svg class="qs"><use href="#qm"/></svg>
     <p>To empower people, strengthen organisations &amp; contribute to safer, more productive workplaces.</p>
   </div>
-  <div class="tagline">Building Skills. Advancing Safety. Delivering Excellence.</div>
+   <div class="tagline-marquee">
+    <div class="tagline-track">
+      <span>Building Skills. Advancing Safety. Delivering Excellence.</span>
+      <span>Building Skills. Advancing Safety. Delivering Excellence.</span>
+      <span>Building Skills. Advancing Safety. Delivering Excellence.</span>
+      <span>Building Skills. Advancing Safety. Delivering Excellence.</span>
+    </div>
+  </div>
 
   <section id="contact">
-    <div class="contact-header">
+    <div class="contact-header animate-fade-up">
       <div class="image-container">
         <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=800&auto=format&fit=crop" alt="Contact Us">
       </div>
@@ -317,11 +165,15 @@
 
   <footer>
     <div class="footer-logo">
-      <img src="logo.png" alt="TWSA Logo">
+      <img src="logo1.png" alt="TWSA Logo">
     </div>
     <div class="col">
       <h4>Quick Links</h4>
-      <p>Home</p><p>About Us</p><p>Programs</p><p>Projects</p><p>Contact</p>
+      <p><a href="index.html" style="color: inherit; text-decoration: none;">Home</a></p>
+      <p><a href="about.html" style="color: inherit; text-decoration: none;">About Us</a></p>
+      <p><a href="training-programs.html" style="color: inherit; text-decoration: none;">Programs</a></p>
+      <p><a href="driving-school.html" style="color: inherit; text-decoration: none;">Driving School</a></p>
+      <p><a href="contact.html" style="color: inherit; text-decoration: none;">Contact</a></p>
     </div>
     <div class="col">
       <h4>Contact Us:</h4>
@@ -332,11 +184,12 @@
           <p>Web: www.twsa.ug</p>
           <p>Address: Kyanja ring road, Opp Kyanja Mosque</p>
         </div>
-        <div class="soc">
-          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <div class="soc">
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
           <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
         </div>
       </div>
     </div>
@@ -350,11 +203,151 @@
       <a href="https://linkedin.com" target="_blank" class="fab-item linkedin" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
       <a href="https://tiktok.com" target="_blank" class="fab-item tiktok" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
     </div>
-    <button class="fab-main" id="fabMain" aria-label="Open Contact Menu">
-      <i class="fas fa-share-alt"></i>
-    </button>
+    <button class="fab-main" id="fabMain" aria-label="Open Contact Menu"><i class="fas fa-share-alt"></i></button>
   </div>
 
+  <script>
+    const courses = {
+      beginner: {
+        overview: "A structured driving programme designed for beginners with little or no driving experience. Learners develop essential driving skills through guided practical lessons and theoretical instruction.",
+        duration: "3 weeks.",
+        days: "5 days per week.",
+        total: "15 sessions",
+        fee: "UGX 362,500",
+        learns: [
+          "Understanding of vehicle controls and operation.",
+          "Knowledge of traffic rules and road signs.",
+          "Starting, stopping and steering techniques.",
+          "Parking and reversing skills.",
+          "Practical road driving experience.",
+          "Confidence and preparation for independent driving."
+        ],
+        image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=800&auto=format&fit=crop"
+      },
+      motorcycle: {
+        overview: "Comprehensive motorcycle training focusing on balance, road awareness, and defensive riding techniques. Perfect for beginners looking to ride safely.",
+        duration: "2 weeks.",
+        days: "4 days per week.",
+        total: "8 sessions",
+        fee: "UGX 250,000",
+        learns: [
+          "Basic & advanced riding techniques.",
+          "Safety gear usage and maintenance.",
+          "Hazard perception and defensive riding.",
+          "City and highway riding.",
+          "Emergency braking and swerving.",
+          "Traffic rules specific to motorcycles."
+        ],
+        image: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=800&auto=format&fit=crop"
+      },
+      defensive: {
+        overview: "Learn advanced techniques to anticipate and avoid hazards, ensuring you are prepared for any situation on the road. Ideal for experienced drivers.",
+        duration: "1 week.",
+        days: "3 days per week.",
+        total: "6 sessions",
+        fee: "UGX 180,000",
+        learns: [
+          "Defensive driving principles and mindset.",
+          "Hazard identification and risk management.",
+          "Accident prevention techniques.",
+          "Vehicle inspection and maintenance.",
+          "Emergency driving response.",
+          "Handling adverse weather conditions."
+        ],
+        image: "https://images.unsplash.com/photo-1590362891991-f776e747a588?q=80&w=800&auto=format&fit=crop"
+      },
+      refresher: {
+        overview: "Rebuild your confidence and update your skills. This course is perfect for drivers returning to the road after a long break.",
+        duration: "2 weeks.",
+        days: "3 days per week.",
+        total: "6 sessions",
+        fee: "UGX 200,000",
+        learns: [
+          "Rebuild driving confidence.",
+          "Update knowledge of new road rules.",
+          "Improve parking and maneuvering.",
+          "Highway driving practice.",
+          "Defensive driving techniques.",
+          "Customized focus areas based on your needs."
+        ],
+        image: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=800&auto=format&fit=crop"
+      },
+      corporate: {
+        overview: "Tailored training for corporate fleets and professional drivers. Focuses on safety, efficiency, and compliance with company policies.",
+        duration: "Flexible.",
+        days: "Custom schedule.",
+        total: "Based on fleet size",
+        fee: "Contact for Quote",
+        learns: [
+          "Fleet safety and compliance.",
+          "Eco-driving for fuel efficiency.",
+          "Advanced hazard perception.",
+          "Incident reporting and management.",
+          "Defensive driving for professionals.",
+          "Company-specific safety protocols."
+        ],
+        image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=800&auto=format&fit=crop"
+      }
+    };
+
+    function updateCourse(courseKey) {
+      const course = courses[courseKey];
+      if (!course) return;
+
+      const contentHtml = `
+        <h5>Course Overview</h5>
+        <p>${course.overview}</p>
+        <h5>Course Schedule</h5>
+        <ul>
+          <li><b>Duration:</b> ${course.duration}</li>
+          <li><b>Training days:</b> ${course.days}</li>
+          <li><b>Total:</b> ${course.total}</li>
+        </ul>
+        <div class="fee"><span>Training Fee:</span><span>${course.fee}</span></div>
+        <h5>What you will learn</h5>
+        <ul>
+          ${course.learns.map(item => `<li>${item}</li>`).join('')}
+        </ul>
+      `;
+
+      document.getElementById('courseContent').innerHTML = contentHtml;
+      document.getElementById('courseImage').src = course.image;
+    }
+
+    function centerTab(tab) {
+      const tabsContainer = document.getElementById('tabs');
+      const containerWidth = tabsContainer.offsetWidth;
+      const tabWidth = tab.offsetWidth;
+      const tabLeft = tab.offsetLeft;
+      const scrollLeft = tabLeft - (containerWidth / 2) + (tabWidth / 2);
+      
+      tabsContainer.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('#tabs button').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('#tabs button').forEach(b => b.classList.remove('on'));
+        this.classList.add('on');
+        const courseKey = this.getAttribute('data-course');
+        updateCourse(courseKey);
+        centerTab(this);
+      });
+    });
+
+    updateCourse('beginner');
+    
+    window.addEventListener('load', () => {
+      const activeTab = document.querySelector('#tabs button.on');
+      if (activeTab) centerTab(activeTab);
+    });
+
+    document.getElementById('tl').addEventListener('click', () => {
+      document.getElementById('tabs').scrollBy({ left: -200, behavior: 'smooth' });
+    });
+    document.getElementById('tr').addEventListener('click', () => {
+      document.getElementById('tabs').scrollBy({ left: 200, behavior: 'smooth' });
+    });
+  </script>
   <script src="script.js"></script>
 </body>
 </html>
