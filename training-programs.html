@@ -44,8 +44,19 @@
     .card .d{font-size:12px;line-height:1.3;margin:0 20px 14px}
     .card ul{list-style:none;margin:0 20px 28px;border-left:2px solid #000;padding-left:8px}
     .card li{font-size:12px;line-height:1.5}
-    .card .enrol{margin:auto 20px 0;align-self:flex-start;font-family:inherit;font-size:13px;font-weight:600;color:#000;background:#fff;border:1px solid #ff5a00;padding:3px 7px;text-decoration:none; transition: background .2s, color .2s;}
-    .card .enrol:hover { background: #ff5a00; color: #fff; }
+    .card .enrol{
+      margin:auto 20px 0 auto;align-self:flex-end;
+      display:inline-block;font-family:inherit;font-size:14px;font-weight:600;
+      background:#00aaff;color:#fff;border:0;border-radius:20px;padding:8px 22px;
+      text-decoration:none;cursor:pointer;transition:background .2s;
+    }
+    .card .enrol:hover{background:var(--orange)}
+    .card .enrol:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+
+    /* Programme panel swap animation */
+    .panel.swap{animation:panelIn .35s ease}
+    @keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion:reduce){.panel.swap,.t-hero .slide.on{animation:none}}
 
     /* Shared section heads */
     .sec{padding:56px 3% 60px}.sec.g{background:#f4f4f4}
@@ -118,7 +129,7 @@
       <a href="index.html">HOME</a>
       <a href="about.html">ABOUT US</a>
       <span class="sep"></span>
-      <a class="home" href="training.html">TRAINING<br>PROGRAMMES</a>
+      <a class="home" href="training-programs.html">TRAINING<br>PROGRAMMES</a>
       <span class="sep"></span>
       <a href="driving-school.html">DRIVING<br>SCHOOL</a>
       <span class="sep"></span>
@@ -225,7 +236,7 @@
       <h4>Quick Links</h4>
       <p><a href="index.html" style="color: inherit; text-decoration: none;">Home</a></p>
       <p><a href="about.html" style="color: inherit; text-decoration: none;">About Us</a></p>
-      <p><a href="training.html" style="color: inherit; text-decoration: none;">Programs</a></p>
+      <p><a href="training-programs.html" style="color: inherit; text-decoration: none;">Programs</a></p>
       <p><a href="driving-school.html" style="color: inherit; text-decoration: none;">Driving School</a></p>
       <p><a href="contact.html" style="color: inherit; text-decoration: none;">Contact</a></p>
     </div>
@@ -303,49 +314,72 @@ var CATS = [
    {t:"Confined Space Awareness",d:"Understand the risks of confined spaces and how to respond safely.",l:["Confined space hazards","Permits and entry control","Atmospheric testing","Ventilation and monitoring","Emergency procedures","Practical awareness exercise"], img:"https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?q=80&w=600&auto=format&fit=crop"}]}
 ];
 
-var cur = 0;
-var autoSlideInterval;
+var cur = 0;          // category shown in the programme section
+var heroCur = 0;      // slide shown in the hero
+var heroTimer;
 var hero = document.getElementById('hero'), tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
 
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 
-function render(){
-  hero.innerHTML = CATS.map(function(c,i){
-    return '<div class="slide'+(i===cur?' on':'')+'"><h1>'+c.hero+'</h1><p>'+esc(c.lead)+'</p><a class="t-btn" href="#panel">Explore Our Programmes</a></div>';
-  }).join('') + '<div class="dots">'+CATS.map(function(c,i){
-    return '<button type="button" class="'+(i===cur?'on':'')+'" aria-label="Show '+esc(c.tab)+'" data-i="'+i+'"></button>';
-  }).join('')+'</div>';
-  
-  tabs.innerHTML = CATS.map(function(c,i){
-    return '<button type="button" role="tab" aria-selected="'+(i===cur)+'" class="'+(i===cur?'on':'')+'" data-i="'+i+'">'+esc(c.tab)+'</button>';
-  }).join('');
-  
+/* Build hero slides, dots and tab buttons once */
+hero.innerHTML = CATS.map(function(c,i){
+  return '<div class="slide'+(i===0?' on':'')+'"><h1>'+c.hero+'</h1><p>'+esc(c.lead)+'</p><a class="t-btn" href="#tabs">Explore Our Programmes</a></div>';
+}).join('') + '<div class="dots">'+CATS.map(function(c,i){
+  return '<button type="button" class="'+(i===0?'on':'')+'" aria-label="Show '+esc(c.tab)+'" data-hero="'+i+'"></button>';
+}).join('')+'</div>';
+
+tabs.innerHTML = CATS.map(function(c,i){
+  return '<button type="button" role="tab" aria-selected="'+(i===0)+'" class="'+(i===0?'on':'')+'" data-tab="'+i+'">'+esc(c.tab)+'</button>';
+}).join('');
+
+/* Programme section: fills the panel with the chosen category */
+function renderPanel(){
   var c = CATS[cur];
   panel.innerHTML = '<h2>'+esc(c.title)+'</h2><p class="tag">'+esc(c.tag)+'</p><p class="desc">'+esc(c.desc)+'</p><div class="pgrid">'+
     c.cards.map(function(k){
       return '<article class="card"><div class="img"><img src="'+k.img+'" alt="'+esc(k.t)+'"></div><h3>'+esc(k.t)+'</h3><p class="d">'+esc(k.d)+'</p><ul>'+
-        k.l.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul><a class="enrol" href="#contact">Enrol</a></article>';
+        k.l.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul><a class="enrol" href="#contact">Get Started</a></article>';
     }).join('')+'</div>';
+  panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
 }
 
-function startAutoSlide() {
-  clearInterval(autoSlideInterval);
-  autoSlideInterval = setInterval(function() {
-    cur = (cur + 1) % CATS.length;
-    render();
-  }, 5000);
+function showHero(i){
+  heroCur = i;
+  hero.querySelectorAll('.slide').forEach(function(s,n){ s.classList.toggle('on', n===i); });
+  hero.querySelectorAll('.dots button').forEach(function(d,n){ d.classList.toggle('on', n===i); });
 }
 
-document.addEventListener('click', function(e){
-  var b = e.target.closest('[data-i]');
-  if(!b) return;
-  cur = +b.getAttribute('data-i');
-  render();
-  startAutoSlide();
+function startHeroTimer(){
+  clearInterval(heroTimer);
+  heroTimer = setInterval(function(){ showHero((heroCur + 1) % CATS.length); }, 8000);
+}
+
+/* Clicking a tab changes the programme section (and the hero follows) */
+function selectTab(i){
+  cur = i;
+  tabs.querySelectorAll('button').forEach(function(b,n){
+    b.classList.toggle('on', n===i);
+    b.setAttribute('aria-selected', n===i);
+  });
+  renderPanel();
+  showHero(i);
+  startHeroTimer();
+}
+
+tabs.addEventListener('click', function(e){
+  var b = e.target.closest('[data-tab]');
+  if(b) selectTab(+b.getAttribute('data-tab'));
 });
 
-render();
-startAutoSlide();
+hero.addEventListener('click', function(e){
+  var b = e.target.closest('[data-hero]');
+  if(!b) return;
+  showHero(+b.getAttribute('data-hero'));
+  startHeroTimer();
+});
+
+renderPanel();
+startHeroTimer();
 </script>
 </body>
 </html>

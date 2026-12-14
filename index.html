@@ -7,6 +7,32 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Capabilities: hover (or tap / keyboard focus) to read about each one */
+    .cap .cap-card { position: relative; min-height: 170px; cursor: pointer; }
+    .cap-title { transition: opacity .25s ease, transform .25s ease; }
+    .cap-info {
+      position: absolute; inset: 0; padding: 18px 22px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+      text-align: center; opacity: 0; transform: translateY(8px); pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .cap-pill {
+      background: var(--orange); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.3;
+      padding: 10px 20px; border-radius: 999px; box-shadow: 0 4px 12px rgba(255,90,0,.25);
+    }
+    .cap-info p { font-size: 12.5px; font-weight: 400; line-height: 1.5; color: #555; max-width: 300px; margin: 0; }
+    .cap .cap-card:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+    .cap .cap-card.open .cap-title,
+    .cap .cap-card:focus-visible .cap-title { opacity: 0; transform: translateY(-8px); }
+    .cap .cap-card.open .cap-info,
+    .cap .cap-card:focus-visible .cap-info { opacity: 1; transform: none; }
+    @media (hover: hover) {
+      .cap .cap-card:hover .cap-title { opacity: 0; transform: translateY(-8px); }
+      .cap .cap-card:hover .cap-info { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .cap-title, .cap-info { transition: none; } }
+  </style>
 </head>
 <body>
 
@@ -79,12 +105,48 @@
       </div>
     </div>
     <div class="cap">
-      <div class="card">Training &amp; Professional<br>Development</div>
-      <div class="card">Occupational<br>Health &amp; Safety</div>
-      <div class="card">Technical &amp;<br>Industrial Training</div>
-      <div class="card">Driver Development &amp;<br>Road Safety</div>
-      <div class="card">Emergency Response &amp;<br>Rescue</div>
-      <div class="card">Corporate Workforce<br>Solutions</div>
+      <div class="card cap-card" tabindex="0">
+        <span class="cap-title">Training &amp; Professional<br>Development</span>
+        <div class="cap-info">
+          <span class="cap-pill">Training &amp; Professional Development</span>
+          <p>Delivering structured training programmes that develop practical skills, improve competence and support professional growth.</p>
+        </div>
+      </div>
+      <div class="card cap-card" tabindex="0">
+        <span class="cap-title">Occupational<br>Health &amp; Safety</span>
+        <div class="cap-info">
+          <span class="cap-pill">Occupational Health &amp; Safety</span>
+          <p>Promoting safe workplaces through hazard awareness, risk assessment and practical safety training that protects people and assets.</p>
+        </div>
+      </div>
+      <div class="card cap-card" tabindex="0">
+        <span class="cap-title">Technical &amp;<br>Industrial Training</span>
+        <div class="cap-info">
+          <span class="cap-pill">Technical &amp; Industrial Training</span>
+          <p>Hands-on technical programmes that build equipment, maintenance and industrial skills for safe, reliable operations.</p>
+        </div>
+      </div>
+      <div class="card cap-card" tabindex="0">
+        <span class="cap-title">Driver Development &amp;<br>Road Safety</span>
+        <div class="cap-info">
+          <span class="cap-pill">Driver Development &amp; Road Safety</span>
+          <p>Professional driver training and defensive driving programmes that build safer habits and reduce risk on the road.</p>
+        </div>
+      </div>
+      <div class="card cap-card" tabindex="0">
+        <span class="cap-title">Emergency Response &amp;<br>Rescue</span>
+        <div class="cap-info">
+          <span class="cap-pill">Emergency Response &amp; Rescue</span>
+          <p>Practical emergency preparedness, fire safety and rescue training that equips teams to respond quickly and effectively.</p>
+        </div>
+      </div>
+      <div class="card cap-card" tabindex="0">
+        <span class="cap-title">Corporate Workforce<br>Solutions</span>
+        <div class="cap-info">
+          <span class="cap-pill">Corporate Workforce Solutions</span>
+          <p>Tailored training and workforce development solutions that strengthen teams and support organisational performance.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -252,5 +314,15 @@
   </div>
 
   <script src="script.js"></script>
+  <script>
+    /* Touch screens have no hover: tap a capability to show or hide its details */
+    document.querySelectorAll('.cap-card').forEach(function (c) {
+      c.addEventListener('click', function () {
+        var was = c.classList.contains('open');
+        document.querySelectorAll('.cap-card.open').forEach(function (o) { o.classList.remove('open'); });
+        if (!was) c.classList.add('open');
+      });
+    });
+  </script>
 </body>
 </html>

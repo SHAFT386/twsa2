@@ -65,7 +65,7 @@ if (sl) {
   }
   function auto() {
     clearInterval(tm);
-    tm = setInterval(function() { go(cur + 1); }, 4000);
+    tm = setInterval(function() { go(cur + 1); }, 8000);
   }
   dots.forEach(function(d, i) {
     d.style.cursor = 'pointer';
