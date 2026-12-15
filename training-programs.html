@@ -339,7 +339,7 @@ function renderPanel(){
   panel.innerHTML = '<h2>'+esc(c.title)+'</h2><p class="tag">'+esc(c.tag)+'</p><p class="desc">'+esc(c.desc)+'</p><div class="pgrid">'+
     c.cards.map(function(k,ki){
       return '<article class="card"><div class="img"><img src="'+k.img+'" alt="'+esc(k.t)+'"></div><h3>'+esc(k.t)+'</h3><p class="d">'+esc(k.d)+'</p><ul>'+
-        k.l.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul><a class="enrol" href="get-started.html?service=training&cat='+cur+'&prog='+ki+'">Enrol</a></article>';
+        k.l.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul><a class="enrol" href="get-started.html?service=training&cat='+cur+'&prog='+ki+'">Get Started</a></article>';
     }).join('')+'</div>';
   panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
 }
