@@ -52,6 +52,30 @@
       .tagline { font-size: 17px; }
       #tabs button { flex: 1 0 140px; font-size: 13px; padding: 12px 6px; }
     }
+
+    /* Why choose us + driver training approach (from the design PDF) */
+    .why, .dapp { padding-top: 44px; padding-bottom: 20px; }
+    .why h2, .dapp h2 { text-align: center; color: var(--blue); font-weight: 800; font-size: clamp(26px, 3.4vw, 36px); letter-spacing: .02em; }
+    .why .sub, .dapp .sub { text-align: center; font-style: italic; font-weight: 600; font-size: 15px; margin: 8px 0 32px; }
+    .why-grid, .dapp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; align-items: center; }
+    .why-grid { align-items: start; }
+    .why-media, .dapp-media { border-radius: 10px; overflow: hidden; background: #000; }
+    .why-media { aspect-ratio: 4/3; }
+    .dapp-media { aspect-ratio: 16/9; }
+    .why-media video, .why-media img, .dapp-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .why-txt p, .dapp-txt p { font-size: 14px; line-height: 1.6; margin-bottom: 14px; }
+    .why-txt h3 { color: var(--blue); font-size: 18px; font-weight: 700; margin: 18px 0 12px; }
+    .why-list { list-style: none; border-left: 2px solid #222; padding-left: 14px; }
+    .why-list li { font-size: 12.5px; line-height: 1.5; margin-bottom: 10px; }
+    .why-list b { display: block; }
+    .dapp-grid { margin-bottom: 34px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .step { background: #f6f6f6; border: 1.5px solid #eee; border-radius: 12px; padding: 24px 20px; text-align: center; transition: border-color .3s, transform .3s, box-shadow .3s; }
+    .step:hover { border-color: var(--orange); transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,.07); }
+    .step .ic { width: 46px; height: 46px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #fff; color: var(--orange); font-size: 20px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+    .step h4 { color: #0a9be0; font-size: 15px; font-weight: 700; line-height: 1.3; }
+    .step p { font-size: 12px; line-height: 1.5; color: #555; margin-top: 8px; }
+    @media (max-width: 800px) { .why-grid, .dapp-grid { grid-template-columns: 1fr; gap: 24px; } .steps { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -79,7 +103,7 @@
       <a href="contact.html">CONTACT US</a>
       <span class="sep"></span>
     </div>
-    <a class="btn-start" href="#">Get Started</a>
+    <a class="btn-start" href="get-started.html">Get Started</a>
   </nav>
 
   <div class="hero-card">
@@ -111,23 +135,66 @@
     <p>Our programmes cater to beginner drivers, experienced motorists, corporate drivers and individuals seeking to improve their driving skills.</p>
     
     <div class="tabs">
-       <div id="tabs">
+      <button class="ar" id="tl" aria-label="Previous"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#ff5a00" stroke-width="2"><path d="M12 4L4 13l8 9M20 4l-8 9 8 9"/></svg></button>
+      <div id="tabs">
         <button data-course="motorcycle">Motorcycle<br>Riding Training</button>
         <button data-course="defensive">Defensive Driving</button>
         <button class="on" data-course="beginner">Beginner<br>Driving Lessons</button>
         <button data-course="refresher">Refresher Driving</button>
         <button data-course="corporate">Corporate<br>Driver Training</button>
       </div>
-       </div>
+      <button class="ar" id="tr" aria-label="Next"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#ff5a00" stroke-width="2"><path d="M6 4l8 9-8 9M14 4l8 9-8 9"/></svg></button>
+    </div>
     
     <div class="panel" id="coursePanel">
       <div class="l">
         <div id="courseContent"></div>
-        <a class="pill" href="#contact" style="margin-top:10px;padding:5px 16px;font-size:11px">Get Started</a>
+        <a class="pill" id="courseCta" href="get-started.html?service=driving&prog=beginner" style="margin-top:10px;padding:5px 16px;font-size:11px">Get Started</a>
       </div>
       <div class="r">
         <img id="courseImage" src="" alt="Driving Lesson">
       </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <h2>WHY CHOOSE US</h2>
+    <p class="sub">Professional Instruction. Practical Experience. Safer Drivers.</p>
+    <div class="why-grid">
+      <div class="why-media"><video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=1000&auto=format&fit=crop"><source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4"></video></div>
+      <div class="why-txt">
+        <p>We are committed to developing confident, competent and responsible drivers. Our training combines practical driving experience, road safety knowledge and professional guidance to prepare learners for the challenges of everyday road use.</p>
+        <p>We focus on building essential driving skills, promoting responsible road behaviour and helping every learner develop the confidence needed to drive safely.</p>
+        <h3>Why Train With Us?</h3>
+        <ul class="why-list">
+          <li><b>Practical Learning:</b>Hands-on driving experience that builds real-world driving skills.</li>
+          <li><b>Professional Instruction:</b>Structured guidance throughout the learning process.</li>
+          <li><b>Safety-Focused Training:</b>Emphasis on road safety, traffic regulations and responsible driving.</li>
+          <li><b>Flexible Training:</b>Programmes designed to accommodate different learning needs and schedules.</li>
+          <li><b>Individual Attention:</b>Guidance that considers each learner's progress and ability.</li>
+          <li><b>Skills Development:</b>Training that builds confidence, competence and responsible road habits.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="dapp">
+    <h2>OUR DRIVER TRAINING APPROACH</h2>
+    <p class="sub">A Structured Journey Towards Confident Driving.</p>
+    <div class="dapp-grid">
+      <div class="dapp-txt">
+        <p>Our driver training approach is designed to take learners through a progressive learning experience, from understanding basic vehicle operations to developing practical driving competence.</p>
+        <p>Through a combination of theoretical instruction, practical lessons and continuous evaluation, we ensure learners gain the knowledge and skills required for safe and responsible driving.</p>
+      </div>
+      <div class="dapp-media"><img src="https://images.unsplash.com/photo-1590362891991-f776e747a588?q=80&w=1200&auto=format&fit=crop" alt="Learner driver on the road" loading="lazy"></div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="ic"><i class="fas fa-user-check"></i></div><h4>Registration &amp; <br>Initial Assessment</h4><p>Understanding the learner's experience, training needs and driving objectives.</p></div>
+      <div class="step"><div class="ic"><i class="fas fa-book-open"></i></div><h4>Theory &amp; Road<br>Safety Instruction</h4><p>Introducing traffic rules, road signs, vehicle controls and essential road safety practices.</p></div>
+      <div class="step"><div class="ic"><i class="fas fa-car"></i></div><h4>Practical<br>Driving Lessons</h4><p>Developing essential driving skills through guided, hands-on instruction.</p></div>
+      <div class="step"><div class="ic"><i class="fas fa-road"></i></div><h4>Road Experience &amp;<br>Skill Development</h4><p>Building confidence through practical driving in different road and traffic conditions.</p></div>
+      <div class="step"><div class="ic"><i class="fas fa-clipboard-check"></i></div><h4>Assessment<br>&amp; Evaluation</h4><p>Monitoring progress, identifying areas for improvement and evaluating driving competence.</p></div>
+      <div class="step"><div class="ic"><i class="fas fa-flag-checkered"></i></div><h4>Driving<br>Test Preparation</h4><p>Preparing learners with the knowledge, practical skills and confidence required for driving assessments.</p></div>
     </div>
   </section>
 
@@ -161,7 +228,7 @@
     </form>
   </section>
 
-  <footer>
+  <footer class="footer-4">
     <div class="footer-logo">
       <img src="logo1.png" alt="TWSA Logo">
     </div>
@@ -182,7 +249,8 @@
           <p>Web: www.twsa.ug</p>
           <p>Address: Kyanja ring road, Opp Kyanja Mosque</p>
         </div>
-                <div class="soc">
+          <h4 class="follow-title">Follow Us:</h4>
+          <div class="soc">
           <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
           <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
           <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
@@ -190,6 +258,13 @@
           <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
         </div>
       </div>
+    </div>
+    <div class="col dl-col">
+      <h4>Download Links:</h4>
+      <a class="dl" href="downloads/Companyprofile.pdf" download><i class="fas fa-file-pdf"></i> Companyprofile.pdf</a>
+      <a class="dl" href="downloads/Highwaycode.pdf" download><i class="fas fa-file-pdf"></i> Highwaycode.pdf</a>
+      <a class="dl" href="downloads/RoadSigns.pdf" download><i class="fas fa-file-pdf"></i> RoadSigns.pdf</a>
+      <a class="dl" href="downloads/Caterlog.pdf" download><i class="fas fa-file-pdf"></i> Caterlog.pdf</a>
     </div>
     <p class="copy">ALL RIGHTS RESERVED | TWSA TRADING COMPANY LTD</p>
   </footer>
@@ -310,6 +385,7 @@
 
       document.getElementById('courseContent').innerHTML = contentHtml;
       document.getElementById('courseImage').src = course.image;
+      document.getElementById('courseCta').href = 'get-started.html?service=driving&prog=' + courseKey;
     }
 
     function centerTab(tab) {

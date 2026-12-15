@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Get Started - TWSA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .gs-band { background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)), url('https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?q=80&w=1920&auto=format&fit=crop') center/cover #000; color: #fff; padding: 90px 7% 18px; }
+    .gs-band h1 { font-size: clamp(34px, 5vw, 52px); font-weight: 800; line-height: 1.15; }
+
+    .gs-intro { display: grid; grid-template-columns: 1.4fr 1fr; gap: 6%; padding: 26px 7% 10px; align-items: start; }
+    .gs-intro .lead { font-style: italic; color: #555; font-size: 15px; margin-bottom: 8px; }
+    .gs-intro p { font-size: 15px; line-height: 1.5; }
+    .gs-card { background: #f4f4f4; border-radius: 10px; padding: 22px 28px; }
+    .gs-card p { color: var(--cy); font-size: 22px; font-weight: 500; line-height: 1.3; }
+
+    .gs-form-wrap { padding: 20px 7% 70px; }
+    .gs-form { background: #f4f4f4; border-radius: 14px; padding: 34px clamp(20px, 4vw, 44px) 40px; max-width: 1100px; margin: 0 auto; }
+    .gs-form h2 { color: var(--cy); font-size: 26px; font-weight: 500; margin-bottom: 8px; }
+    .gs-form .note { font-size: 15px; margin-bottom: 22px; }
+    .gs-form h3 { color: var(--cy); font-size: 20px; font-weight: 500; margin: 22px 0 14px; }
+    .gs-form label { display: block; font-size: 14px; margin: 0 0 6px; }
+    .gs-form .opt { color: #555; }
+    .gs-form .req { color: #d93025; }
+    .gs-field { margin-bottom: 18px; }
+    .gs-form input, .gs-form select, .gs-form textarea {
+      width: 100%; font: 500 14px 'Montserrat', Arial, sans-serif; color: #222; background: #fff;
+      border: 1.5px solid #e0393e; border-radius: 999px; padding: 14px 22px; outline: 0;
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .gs-form select { appearance: none; -webkit-appearance: none; cursor: pointer;
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none' stroke='%23ff5a00' stroke-width='2'%3E%3Cpath d='M2 4.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 20px center; padding-right: 48px; }
+    .gs-form select:disabled { opacity: .6; cursor: not-allowed; }
+    .gs-form textarea { border-radius: 22px; min-height: 190px; resize: vertical; }
+    .gs-form input:focus, .gs-form select:focus, .gs-form textarea:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,90,0,.12); }
+    .gs-form .invalid { border-color: #d93025; box-shadow: 0 0 0 3px rgba(217,48,37,.12); }
+    .gs-err { color: #d93025; font-size: 12px; margin: 6px 0 0 6px; min-height: 0; }
+    .gs-actions { display: flex; justify-content: flex-end; margin-top: 8px; }
+    .gs-actions button {
+      background: #fff; font-family: inherit; cursor: pointer; border: 1.5px solid var(--orange);
+      border-radius: 22px; padding: 10px 34px; font-size: 15px; font-weight: 600; transition: background .3s, color .3s;
+    }
+    .gs-actions button:hover { background: var(--orange); color: #fff; }
+    .gs-done { text-align: center; padding: 50px 10px; }
+    .gs-done i { font-size: 44px; color: #25a244; margin-bottom: 14px; }
+    .gs-done h2 { color: var(--cy); margin-bottom: 10px; }
+    .gs-done p { font-size: 15px; line-height: 1.5; max-width: 520px; margin: 0 auto 18px; }
+    .gs-done a { display: inline-block; background: var(--cy); color: #fff; border-radius: 20px; padding: 8px 22px; font-weight: 600; font-size: 14px; transition: background .2s; }
+    .gs-done a:hover { background: var(--orange); }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 800px) { .gs-intro { grid-template-columns: 1fr; gap: 20px; } .gs-band { padding-top: 70px; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="logo" href="index.html" aria-label="Logo">
+      <img src="logo.png" alt="TWSA Logo">
+    </a>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="menu">
+      <a href="index.html">HOME</a>
+      <a href="about.html">ABOUT US</a>
+      <span class="sep"></span>
+      <a href="training-programs.html">TRAINING<br>PROGRAMMES</a>
+      <span class="sep"></span>
+      <a href="driving-school.html">DRIVING<br>SCHOOL</a>
+      <span class="sep"></span>
+      <a href="contact.html">CONTACT US</a>
+      <span class="sep"></span>
+    </div>
+    <a class="btn-start" href="get-started.html">Get Started</a>
+  </nav>
+
+  <div class="gs-band"><h1>GET STARTED</h1></div>
+
+  <div class="gs-intro">
+    <div>
+      <p class="lead">Take the First Step Towards Professional Development</p>
+      <p>Interested in any of our training programmes or services? Complete the form below with your details and select the training you are interested in. Our team will contact you with further information and guide you through the next steps.</p>
+    </div>
+    <div class="gs-card"><p>Let's Build Skills. Advance Safety. Deliver Excellence.</p></div>
+  </div>
+
+  <div class="gs-form-wrap">
+    <div class="gs-form" id="gsBox">
+      <form id="enquiryForm" novalidate>
+        <h2>Training Enquiry Form</h2>
+        <p class="note">Please provide your details so our team can get in touch.</p>
+
+        <h3>Personal Information</h3>
+        <div class="gs-field">
+          <label for="fullName">Full Name <span class="req" aria-hidden="true">*</span></label>
+          <input id="fullName" name="fullName" type="text" placeholder="Enter your full name" autocomplete="name" required>
+          <div class="gs-err" data-for="fullName" aria-live="polite"></div>
+        </div>
+        <div class="gs-field">
+          <label for="company">Company / Organisation <span class="opt">(Optional)</span></label>
+          <input id="company" name="company" type="text" placeholder="Enter company name" autocomplete="organization">
+        </div>
+        <div class="gs-field">
+          <label for="email">Email Address <span class="req" aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" placeholder="Enter your email" autocomplete="email" required>
+          <div class="gs-err" data-for="email" aria-live="polite"></div>
+        </div>
+        <div class="gs-field">
+          <label for="phone">Phone Number <span class="req" aria-hidden="true">*</span></label>
+          <input id="phone" name="phone" type="tel" value="+256" autocomplete="tel" required>
+          <div class="gs-err" data-for="phone" aria-live="polite"></div>
+        </div>
+
+        <h3>Training Information</h3>
+        <div class="gs-field">
+          <label for="category">Service Category <span class="req" aria-hidden="true">*</span></label>
+          <select id="category" name="category" required></select>
+          <div class="gs-err" data-for="category" aria-live="polite"></div>
+        </div>
+        <div class="gs-field">
+          <label for="programme">Select Training Programme <span class="req" aria-hidden="true">*</span></label>
+          <select id="programme" name="programme" required disabled></select>
+          <div class="gs-err" data-for="programme" aria-live="polite"></div>
+        </div>
+        <div class="gs-field">
+          <label for="message">Additional Message <span class="opt">(Optional)</span></label>
+          <textarea id="message" name="message" placeholder="Tell us more about your training needs"></textarea>
+        </div>
+        <div class="gs-actions"><button type="submit">Submit Enquiry</button></div>
+      </form>
+
+      <div class="gs-done" id="gsDone" hidden>
+        <i class="fas fa-circle-check" aria-hidden="true"></i>
+        <h2>Thank you, <span id="doneName"></span>!</h2>
+        <p id="doneText"></p>
+        <a href="index.html">Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+<footer>
+    <div class="footer-logo">
+      <img src="logo1.png" alt="TWSA Logo">
+    </div>
+    <div class="col">
+      <h4>Quick Links</h4>
+      <p><a href="index.html" style="color: inherit; text-decoration: none;">Home</a></p>
+      <p><a href="about.html" style="color: inherit; text-decoration: none;">About Us</a></p>
+      <p><a href="training-programs.html" style="color: inherit; text-decoration: none;">Programs</a></p>
+      <p><a href="driving-school.html" style="color: inherit; text-decoration: none;">Driving School</a></p>
+      <p><a href="contact.html" style="color: inherit; text-decoration: none;">Contact</a></p>
+    </div>
+    <div class="col">
+      <h4>Contact Us:</h4>
+      <div class="footer-contact-row">
+        <div class="footer-contact-details">
+          <p>Phone: +256 707 128 978</p>
+          <p>Email: info@twsa.ug</p>
+          <p>Web: www.twsa.ug</p>
+          <p>Address: Kyanja ring road, Opp Kyanja Mosque</p>
+        </div>
+          <h4 class="follow-title">Follow Us:</h4>
+          <div class="soc">
+          <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <p class="copy">ALL RIGHTS RESERVED | TWSA TRADING COMPANY LTD</p>
+  </footer>
+
+  <div class="fab-container">
+    <div class="fab-menu">
+      <a href="tel:+256707128978" class="fab-item phone" aria-label="Call Us"><i class="fas fa-phone-alt"></i></a>
+      <a href="https://wa.me/256707128978" target="_blank" class="fab-item whatsapp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://linkedin.com" target="_blank" class="fab-item linkedin" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://tiktok.com" target="_blank" class="fab-item tiktok" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+    </div>
+    <button class="fab-main" id="fabMain" aria-label="Open Contact Menu">
+      <i class="fas fa-share-alt"></i>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+
+
+  <script>
+    /* Service categories and their programmes (same names as the Training and Driving School pages) */
+    var SERVICES = [
+      { key:'t0', name:'Technical & Industrial Training', items:['Industrial Equipment Operation','Electrical Installation Basics','Mechanical Maintenance Fundamentals','Welding & Fabrication Basics'] },
+      { key:'t1', name:'Occupational Health, Safety & Emergency Response', items:['Occupational Health & Safety Training','Risk Assessment & Hazard Control','First Aid & Emergency Care','Fire Safety & Prevention'] },
+      { key:'t2', name:'Rescue & Emergency Operations', items:['Emergency Response Planning','Fire Fighting & Rescue Basics','Working at Height Rescue','Confined Space Awareness'] },
+      { key:'driving', name:'Driving School & Road Safety', items:['Beginner Driving Lessons','Motorcycle Riding Training','Defensive Driving','Refresher Driving','Corporate Driver Training'] }
+    ];
+    var DRIVING_KEYS = ['beginner','motorcycle','defensive','refresher','corporate'];
+
+    var form = document.getElementById('enquiryForm'),
+        cat = document.getElementById('category'),
+        prog = document.getElementById('programme'),
+        phone = document.getElementById('phone');
+
+    function $(id){ return document.getElementById(id); }
+    function opt(v, t){ var o = document.createElement('option'); o.value = v; o.textContent = t; return o; }
+
+    cat.appendChild(opt('', 'Select service category'));
+    SERVICES.forEach(function(s){ cat.appendChild(opt(s.key, s.name)); });
+
+    function fillProgrammes(key){
+      prog.innerHTML = '';
+      var s = SERVICES.filter(function(x){ return x.key === key; })[0];
+      if (!s) { prog.appendChild(opt('', 'Choose a service category first')); prog.disabled = true; return; }
+      prog.appendChild(opt('', 'Select training programme'));
+      s.items.forEach(function(t){ prog.appendChild(opt(t, t)); });
+      prog.disabled = false;
+    }
+    fillProgrammes('');
+    cat.addEventListener('change', function(){ fillProgrammes(cat.value); });
+
+    /* Pre-fill from the Enrol / Get Started buttons on other pages */
+    (function(){
+      var q = new URLSearchParams(location.search), svc = q.get('service');
+      var key = svc === 'driving' ? 'driving' : (svc === 'training' && q.get('cat') !== null ? 't' + q.get('cat') : '');
+      var s = SERVICES.filter(function(x){ return x.key === key; })[0];
+      if (!s) return;
+      cat.value = key; fillProgrammes(key);
+      var idx = svc === 'driving' ? DRIVING_KEYS.indexOf(q.get('prog')) : parseInt(q.get('prog'), 10);
+      if (idx >= 0 && s.items[idx]) prog.value = s.items[idx];
+    })();
+
+    /* Keep the +256 prefix in the phone field */
+    phone.addEventListener('focus', function(){ if (!phone.value) phone.value = '+256'; });
+    phone.addEventListener('input', function(){ if (phone.value.indexOf('+256') !== 0) phone.value = '+256' + phone.value.replace(/^\+?2?5?6?/, ''); });
+
+    function setErr(id, msg){
+      var el = document.getElementById(id), box = form.querySelector('[data-for="' + id + '"]');
+      el.classList.toggle('invalid', !!msg);
+      if (box) box.textContent = msg || '';
+      return !msg;
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var v = {
+        name: $('fullName').value.trim(), email: $('email').value.trim(),
+        phone: $('phone').value.replace(/[\s-]/g, ''), cat: cat.value, prog: prog.value
+      };
+      var ok = [
+        setErr('fullName', v.name ? '' : 'Please enter your full name.'),
+        setErr('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email) ? '' : 'Please enter a valid email address.'),
+        setErr('phone', /^\+256\d{9}$/.test(v.phone) ? '' : 'Enter a valid number, e.g. +256 707 128 978.'),
+        setErr('category', v.cat ? '' : 'Please choose a service category.'),
+        setErr('programme', v.prog ? '' : 'Please choose a programme.')
+      ].every(Boolean);
+      if (!ok) { var bad = form.querySelector('.invalid'); if (bad) bad.focus(); return; }
+
+      document.getElementById('doneName').textContent = v.name.split(' ')[0];
+      document.getElementById('doneText').textContent = 'Your enquiry for "' + v.prog + '" has been received. Our team will contact you on ' + $('phone').value + ' or ' + v.email + ' with further information and the next steps.';
+      form.hidden = true;
+      document.getElementById('gsDone').hidden = false;
+      document.getElementById('gsBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+</body>
+</html>

@@ -68,7 +68,7 @@
     .sec h3.pt{text-align:center;color:var(--blue);font-size:20px;font-weight:700;margin:34px 0 32px}
     .proc{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 28px}
     .pc{background:#fff;border-radius:14px;padding:26px 24px 28px;text-align:center;font-size:11px;line-height:1.35;hyphens:auto}
-    .pc .ic{width:44px;height:44px;background:#000;margin:0 auto 14px}
+    .pc .ic{width:46px;height:46px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#fff1e8;color:var(--orange);font-size:20px}
     .pc h4{color:var(--cy);font-size:16px;font-weight:600;line-height:1.3;margin-bottom:12px}
 
     /* Who training is for */
@@ -136,7 +136,7 @@
       <a href="contact.html">CONTACT US</a>
       <span class="sep"></span>
     </div>
-    <a class="btn-start" href="#">Get Started</a>
+    <a class="btn-start" href="get-started.html">Get Started</a>
   </nav>
 
   <header class="t-hero" id="hero"></header>
@@ -149,12 +149,12 @@
     <p class="intro">At TWSA, we follow a structured training process that combines theoretical instruction, practical exercises and participant evaluation to ensure effective learning and skills development.</p>
     <h3 class="pt">Our Training Process</h3>
     <div class="proc">
-      <div class="pc"><div class="ic"></div><h4>Training Needs<br>Assessment</h4>Identifying client requirements, participant experience and specific training objectives.</div>
-      <div class="pc"><div class="ic"></div><h4>Planning &amp;<br>Preparation</h4>Developing suitable training programmes, preparing learning materials and organising practical sessions.</div>
-      <div class="pc"><div class="ic"></div><h4>Pre-Training<br>Assessment</h4>Evaluating participants' existing knowledge to establish their understanding before training begins.</div>
-      <div class="pc"><div class="ic"></div><h4>Professional<br>Training Delivery</h4>Providing structured instruction through theoretical lessons, demonstrations and practical exercises.</div>
-      <div class="pc"><div class="ic"></div><h4>Post-Training<br>Assessment</h4>Evaluating participants' knowledge, understanding and skills gained during the programme.</div>
-      <div class="pc"><div class="ic"></div><h4>Certification &amp;<br>Follow-Up</h4>Providing relevant training documentation and certification where applicable, alongside feedback and recommendations for continuous improvement.</div>
+      <div class="pc"><div class="ic"><i class="fas fa-clipboard-list"></i></div><h4>Training Needs<br>Assessment</h4>Identifying client requirements, participant experience and specific training objectives.</div>
+      <div class="pc"><div class="ic"><i class="fas fa-calendar-check"></i></div><h4>Planning &amp;<br>Preparation</h4>Developing suitable training programmes, preparing learning materials and organising practical sessions.</div>
+      <div class="pc"><div class="ic"><i class="fas fa-list-check"></i></div><h4>Pre-Training<br>Assessment</h4>Evaluating participants' existing knowledge to establish their understanding before training begins.</div>
+      <div class="pc"><div class="ic"><i class="fas fa-chalkboard-user"></i></div><h4>Professional<br>Training Delivery</h4>Providing structured instruction through theoretical lessons, demonstrations and practical exercises.</div>
+      <div class="pc"><div class="ic"><i class="fas fa-square-check"></i></div><h4>Post-Training<br>Assessment</h4>Evaluating participants' knowledge, understanding and skills gained during the programme.</div>
+      <div class="pc"><div class="ic"><i class="fas fa-certificate"></i></div><h4>Certification &amp;<br>Follow-Up</h4>Providing relevant training documentation and certification where applicable, alongside feedback and recommendations for continuous improvement.</div>
     </div>
   </section>
 
@@ -249,7 +249,8 @@
           <p>Web: www.twsa.ug</p>
           <p>Address: Kyanja ring road, Opp Kyanja Mosque</p>
         </div>
-        <div class="soc">
+          <h4 class="follow-title">Follow Us:</h4>
+          <div class="soc">
           <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
           <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
           <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
@@ -336,9 +337,9 @@ tabs.innerHTML = CATS.map(function(c,i){
 function renderPanel(){
   var c = CATS[cur];
   panel.innerHTML = '<h2>'+esc(c.title)+'</h2><p class="tag">'+esc(c.tag)+'</p><p class="desc">'+esc(c.desc)+'</p><div class="pgrid">'+
-    c.cards.map(function(k){
+    c.cards.map(function(k,ki){
       return '<article class="card"><div class="img"><img src="'+k.img+'" alt="'+esc(k.t)+'"></div><h3>'+esc(k.t)+'</h3><p class="d">'+esc(k.d)+'</p><ul>'+
-        k.l.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul><a class="enrol" href="#contact">Get Started</a></article>';
+        k.l.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul><a class="enrol" href="get-started.html?service=training&cat='+cur+'&prog='+ki+'">Enrol</a></article>';
     }).join('')+'</div>';
   panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
 }
@@ -351,7 +352,7 @@ function showHero(i){
 
 function startHeroTimer(){
   clearInterval(heroTimer);
-  heroTimer = setInterval(function(){ showHero((heroCur + 1) % CATS.length); }, 8000);
+  heroTimer = setInterval(function(){ showHero((heroCur + 1) % CATS.length); }, 5000);
 }
 
 /* Clicking a tab changes the programme section (and the hero follows) */
@@ -378,8 +379,19 @@ hero.addEventListener('click', function(e){
   startHeroTimer();
 });
 
+/* Deep links from the nav dropdown: training-programs.html#technical | #safety | #rescue */
+var HASHES = { technical: 0, safety: 1, rescue: 2 };
+function applyHash(){
+  var h = location.hash.replace('#','');
+  if (!HASHES.hasOwnProperty(h)) return;
+  selectTab(HASHES[h]);
+  tabs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+window.addEventListener('hashchange', applyHash);
+
 renderPanel();
 startHeroTimer();
+applyHash();
 </script>
 </body>
 </html>
